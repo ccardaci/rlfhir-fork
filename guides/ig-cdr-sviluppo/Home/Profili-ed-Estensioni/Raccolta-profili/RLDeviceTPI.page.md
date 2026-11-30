@@ -1,13 +1,13 @@
 # RLDeviceTPI
 
-- [RLDeviceTPI](#RLDeviceTPI)
+- [RLDeviceTPI](#RLDeviceImpianto)
   - [Descrizione](#descrizione)
   - [ValueSet](#valueset)
 
 ## Descrizione
-Il profilo RLDeviceTPI è stato strutturato a partire dalla risorsa generica FHIR [Device](https://hl7.org/fhir/R4/device.html) per contenere le informazioni relative all'uso del dispositivo assegnato al paziente assistito in Regione Lombardia.
+Il profilo RLDeviceImpianto è stato strutturato a partire dalla risorsa generica FHIR [Device](https://hl7.org/fhir/R4/device.html) per contenere le informazioni relative all'uso del dispositivo assegnato al paziente assistito in Regione Lombardia.
 
-Di seguito è presentato il contenuto del profilo in diversi formati. La corrispondente definizione è consultabile al seguente link: {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceTPI}}.
+Di seguito è presentato il contenuto del profilo in diversi formati. La corrispondente definizione è consultabile al seguente link: {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceImpianto}}.
 
 <br>
 <div class="tab">
@@ -22,32 +22,32 @@ Di seguito è presentato il contenuto del profilo in diversi formati. La corrisp
 
 <div id="Snapshot View" class="tabcontent">
   <h3>Snapshot View</h3>
-{{tree:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceTPI, snapshot}}
+{{tree:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceImpianto, snapshot}}
 </div>
 
 <div id="Differential View" class="tabcontent">
   <h3>Differential View</h3>
-{{tree:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceTPI, diff}}
+{{tree:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceImpianto, diff}}
 </div>
 
 <div id="Hybrid View" class="tabcontent"  style="display:block">
   <h3>Hybrid View</h3>
-{{tree:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceTPI, hybrid}}
+{{tree:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceImpianto, hybrid}}
 </div>
 
 <div id="Table View" class="tabcontent">
   <h3>Table View</h3>
-{{table:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceTPI, snapshot}}
+{{table:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceImpianto, snapshot}}
 </div>
 
 <div id="XML View" class="tabcontent">
   <h3>XML View</h3>
-{{xml:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceTPI, snapshot}}
+{{xml:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceImpianto, snapshot}}
 </div>
 
 <div id="JSON View" class="tabcontent">
   <h3>JSON View</h3>
-{{json:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceTPI, snapshot}}
+{{json:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceImpianto, snapshot}}
 </div>
 
 <div id="Esempi" class="tabcontent">
@@ -63,5 +63,5 @@ Composition: {{link:Device/example-device-impianto}}
 
 ## ValueSet
 
-Attualmente non sono definiti value set specifici per il profilo RLDeviceTPI.
+Attualmente non sono definiti value set specifici per il profilo RLDeviceImpianto.
 

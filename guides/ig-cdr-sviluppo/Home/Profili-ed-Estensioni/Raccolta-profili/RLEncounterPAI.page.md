@@ -5,7 +5,7 @@
   - [ValueSet](#valueset)
 
 ## Descrizione
-Il profilo RLEncounterPAI è stato strutturato a partire dal profilo {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLEncounterCore.page.md}}, a sua volta derivato dalla risorsa generica FHIR [Encounter](http://hl7.org/fhir/R4/encounter.html), per rappresentare la presa in carico del paziente nel contesto del Piano Assistenziale Individuale (PAI) – Regione Lombardia.
+Il profilo RLEncounterPAI è stato strutturato a partire dal profilo [RLEncounterCore](https://simplifier.net/guide/progetto-fhir-rl-core-sviluppo/home/profili-ed-estensioni/raccolta-profili/RLEncounterCore.page.md?version=current), a sua volta derivato dalla risorsa generica FHIR [Encounter](http://hl7.org/fhir/R4/encounter.html), per rappresentare la presa in carico del paziente nel contesto del Piano Assistenziale Individuale (PAI) – Regione Lombardia.
 
 Nel documento è presente un'unica risorsa Encounter, referenziata sia dall'header della Composition (`Composition.encounter`) sia dalla sezione Presa in Carico. Il profilo aggiunge la modalità di accesso (`hospitalization.admitSource`) e le patologie della presa in carico (`diagnosis`): Patologia Principale (rank 1), Patologia Secondaria (rank 2) e Patologia Addizionale (rank 3).
 

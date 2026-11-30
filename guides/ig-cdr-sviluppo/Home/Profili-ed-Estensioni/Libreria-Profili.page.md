@@ -1646,13 +1646,9 @@
             {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationAssensoDissensoDonazioneOrganiPSS}}
           </td>
         </tr>
-        <tr>
           <td>PSS</td>
-          <td>
+          <td> 
             {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLProcedureProtesiImpiantiAusiliPSS.page.md}}
-        <tr>
-          <td>PAI</td>
-          <td><a href="https://simplifier.net/guide/progetto-fhir-rl-core-sviluppo/home/profili-ed-estensioni/raccolta-profili/rlprocedurepai.page.md?version=current">RLProcedurePAI</a>
           </td>
           <td>
             <a href="http://hl7.org/fhir/R4/procedure.html">Procedure</a>
@@ -1741,7 +1737,8 @@
         </tr>
         <tr>
         <td>PAI</td>
-          <td><a href="https://simplifier.net/guide/progetto-fhir-rl-core-sviluppo/home/profili-ed-estensioni/raccolta-profili/rlorganizationerogatorepai.page.md?version=current">RLOrganizationErogatorePAI</a>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLOrganizationErogatorePAI.page.md}}
           </td>
           <td>
             <a href="http://hl7.org/fhir/R4/organization.html">Organization</a>

@@ -1,8 +1,8 @@
 {
   "resourceType": "StructureDefinition",
-  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLServiceRequestPAI",
-  "name": "RLServiceRequestPAI",
-  "title": "ServiceRequest PAI",
+  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLServiceRequestValiditaBisogno",
+  "name": "RLServiceRequestValiditaBisogno",
+  "title": "ServiceRequest Validita Bisogno PAI",
   "status": "draft",
   "date": "2026-10-28",
   "fhirVersion": "4.0.1",

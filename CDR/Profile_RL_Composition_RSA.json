@@ -190,7 +190,7 @@
               "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
               "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
               "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore",
-              "https://www.hl7.org/fhir/R4/device"
+              "http://hl7.org/fhir/StructureDefinition/Device"
             ]
           }
         ],
@@ -235,7 +235,7 @@
           {
             "code": "Reference",
             "targetProfile": [
-              "https://www.hl7.org/fhir/R4/device"
+              "http://hl7.org/fhir/StructureDefinition/Device"
             ]
           }
         ]

@@ -362,7 +362,7 @@
     </tr>
     <tr>
       <td>
-        {{link:http://hl7.it/fhir/itcore/ValueSet/vs-whoatc}}
+        {{link:http://www.whocc.no/atc}}
       </td>
       <td>Classificazione Anatomica Terapeutica Chimica dei farmaci</td>
       <td>http://www.whocc.no/atc</td>

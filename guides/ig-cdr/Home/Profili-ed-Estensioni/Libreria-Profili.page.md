@@ -1750,6 +1750,261 @@
             {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationErogatorePAI}}
           </td>
         </tr>
+                <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLCompositionRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/composition.html">Composition</a>
+          </td>
+          <td>
+            Profilo che descrive header e body del Referto di Anatomia Patologica (RAP)
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCompositionRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLObservationQuesitoDiagnosticoRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+          </td>
+          <td>
+            Profilo che descrive il quesito diagnostico del Referto di Anatomia Patologica
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationQuesitoDiagnosticoRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLObservationProceduraRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+          </td>
+          <td>
+            Risorsa ponte della sezione Procedura: collega la Procedure di prelievo (partOf), il Specimen, le osservazioni AP aggregate (hasMember) e gli oggetti multimediali (derivedFrom)
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationProceduraRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLObservationOsservazioneRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+          </td>
+          <td>
+            Risorsa ponte delle sezioni Osservazione Macroscopica, Osservazione Microscopica e Analisi supplementari dei campioni: aggrega le osservazioni AP (hasMember) e collega Specimen e oggetti multimediali
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationOsservazioneRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLObservationAPRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+          </td>
+          <td>
+            Osservazione di anatomia patologica (foglia) aggregata dalle risorse ponte e dalle osservazioni di Diagnosi
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationAPRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLObservationStatoMargineRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+          </td>
+          <td>
+            Profilo che descrive lo stato del margine di resezione (code LOINC 33738-6)
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationStatoMargineRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLObservationDiagnosiAPRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+          </td>
+          <td>
+            Profilo che descrive la Diagnosi AP (code LOINC 29308-4); aggrega le osservazioni AP tramite hasMember
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationDiagnosiAPRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLObservationClassificazioneTumoreRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+          </td>
+          <td>
+            Profilo che descrive la classificazione del tumore (code LOINC 22036-8)
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationClassificazioneTumoreRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLObservationFormulaTumoreRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+          </td>
+          <td>
+            Profilo che descrive la formula del tumore (code LOINC 22640-7)
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationFormulaTumoreRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLMediaRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/media.html">Media</a>
+          </td>
+          <td>
+            Oggetto multimediale (immagine, audio, video) correlato alle osservazioni di anatomia patologica; il contenuto è in content.data (base64)
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMediaRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLMedicationStatementTerapieFarmacologichePregresseRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/medicationstatement.html">MedicationStatement</a>
+          </td>
+          <td>
+            Profilo che descrive le terapie farmacologiche pregresse del paziente
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationStatementTerapieFarmacologichePregresseRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLMedicationStatementTerapiaOncologicaPregressaRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/medicationstatement.html">MedicationStatement</a>
+          </td>
+          <td>
+            Profilo che descrive la terapia oncologica pregressa del paziente; può essere collegata alla procedura in cui è stata somministrata tramite partOf
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationStatementTerapiaOncologicaPregressaRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLMedicationTerapieFarmacologichePregresseRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/medication.html">Medication</a>
+          </td>
+          <td>
+            Profilo che descrive il farmaco referenziato dalle terapie farmacologiche pregresse
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationTerapieFarmacologichePregresseRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLProcedureTrattamentiPregressiRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/procedure.html">Procedure</a>
+          </td>
+          <td>
+            Profilo che descrive i precedenti trattamenti e le procedure chirurgiche e diagnostiche del paziente
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProcedureTrattamentiPregressiRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLProcedureProceduraCampioneRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/procedure.html">Procedure</a>
+          </td>
+          <td>
+            Profilo che descrive la procedura di prelievo del campione, con metodo (procedure-method) e struttura anatomica di accesso (procedure-approachBodyStructure)
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProcedureProceduraCampioneRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLSpecimenRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/specimen.html">Specimen</a>
+          </td>
+          <td>
+            Profilo che descrive il campione biologico analizzato; il contenitore è codificato con LOINC 74384-9
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLSpecimenRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>RAP</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLImagingStudyRAP.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/imagingstudy.html">ImagingStudy</a>
+          </td>
+          <td>
+            Profilo che descrive le indagini radiologiche precedenti del paziente
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImagingStudyRAP}}
+          </td>
+        </tr>
       </tbody>
     </table>
   </body>

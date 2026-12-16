@@ -1,0 +1,112 @@
+{
+  "resourceType": "Composition",
+  "id": "Example-Composition-1-INVSCR",
+  "meta": {
+    "lastUpdated": "2026-12-15T10:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCompositionINVSCR"
+    ],
+    "versionId": "1"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber",
+      "valueString": "1"
+    }
+  ],
+  "status": "final",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "108276-7",
+        "display": "Lettera di invito allo screening"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a1b2c3d4-1234-5678-9abc-def012345678",
+    "display": "Maria Rossi"
+  },
+  "encounter": {
+    "reference": "Encounter/7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d"
+  },
+  "date": "2026-12-15T09:30:00+01:00",
+  "author": [
+    {
+      "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+      "display": "Luca Bianchi - Medico"
+    }
+  ],
+  "title": "Lettera di invito allo screening",
+  "attester": [
+    {
+      "mode": "legal",
+      "time": "2026-12-15T09:35:00+01:00",
+      "party": {
+        "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+        "display": "Luca Bianchi - Medico"
+      }
+    }
+  ],
+  "custodian": {
+    "reference": "Organization/6f7a8b9c-0d1e-4f2a-8b3c-4d5e6f7a8b9c",
+    "display": "ATS - Servizio screening e vaccinazioni"
+  },
+  "event": [
+    {
+      "code": [
+        {
+          "text": "Screening mammografico 2026"
+        }
+      ]
+    }
+  ],
+  "section": [
+    {
+      "title": "Lettera di invito allo screening",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "112071-6",
+            "display": "Screening invitation letter [Text] Narrative Preventive medicine"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Gentile assistita, la invitiamo a presentarsi presso la struttura indicata nell'appuntamento allegato.</p></div>"
+      },
+      "entry": [
+        {
+          "reference": "Encounter/7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d"
+        },
+        {
+          "reference": "Communication/Example-Communication-1-INVSCR"
+        }
+      ]
+    },
+    {
+      "title": "Riferimento a invito precedente",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "55107-7",
+            "display": "External documents"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Invito precedente non riscontrato.</p></div>"
+      },
+      "entry": [
+        {
+          "reference": "Communication/Example-Communication-2-INVSCR"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "resourceType": "StructureDefinition",
+  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCompositionINVVACC",
+  "name": "RLCompositionINVVACC",
+  "title": "Composition INVVACC",
+  "status": "draft",
+  "date": "2026-12-15",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Composition",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Composition",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Composition",
+        "path": "Composition",
+        "short": "Lettera di invito per vaccinazione"
+      },
+      {
+        "id": "Composition.extension",
+        "path": "Composition.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.extension:versionNumber",
+        "path": "Composition.extension",
+        "sliceName": "versionNumber",
+        "short": "Identificatore specifico della versione per la composizione",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.status",
+        "path": "Composition.status",
+        "min": 1,
+        "max": "1",
+        "short": "Stato del documento"
+      },
+      {
+        "id": "Composition.type",
+        "path": "Composition.type",
+        "min": 1,
+        "max": "1",
+        "short": "Tipologia di documento"
+      },
+      {
+        "id": "Composition.type.coding.code",
+        "path": "Composition.type.coding.code",
+        "min": 1,
+        "max": "1",
+        "short": "Codice per il tipo di documento",
+        "fixedCode": "111490-9"
+      },
+      {
+        "id": "Composition.type.coding.system",
+        "path": "Composition.type.coding.system",
+        "min": 1,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.type.coding.version",
+        "path": "Composition.type.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.type.coding.display",
+        "path": "Composition.type.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice",
+        "fixedString": "Immunization invitation letter"
+      },
+      {
+        "id": "Composition.title",
+        "path": "Composition.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo del documento"
+      },
+      {
+        "id": "Composition.date",
+        "path": "Composition.date",
+        "min": 1,
+        "max": "1",
+        "short": "Giorno e ora della creazione dell'istanza del documento"
+      },
+      {
+        "id": "Composition.subject",
+        "path": "Composition.subject",
+        "min": 0,
+        "max": "1",
+        "short": "Paziente a cui si riferisce il documento",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.author",
+        "path": "Composition.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore del documento",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.custodian",
+        "path": "Composition.custodian",
+        "min": 0,
+        "max": "1",
+        "short": "Organizzazione incaricata della custodia del documento",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.attester",
+        "path": "Composition.attester",
+        "short": "Professionisti che attestano la validità del documento",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "mode"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        },
+        "min": 1,
+        "max": "*"
+      },
+      {
+        "id": "Composition.attester:legalAuthenticator",
+        "path": "Composition.attester",
+        "sliceName": "legalAuthenticator",
+        "short": "Firmatario del documento FHIR",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.attester:legalAuthenticator.mode",
+        "path": "Composition.attester.mode",
+        "min": 1,
+        "max": "1",
+        "short": "Tipo di attestazione",
+        "fixedCode": "legal"
+      },
+      {
+        "id": "Composition.attester:legalAuthenticator.time",
+        "path": "Composition.attester.time",
+        "min": 1,
+        "max": "1",
+        "short": "Quando è stato firmato il documento"
+      },
+      {
+        "id": "Composition.attester:legalAuthenticator.party",
+        "path": "Composition.attester.party",
+        "min": 0,
+        "max": "1",
+        "short": "Riferimento al firmatario",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.encounter",
+        "path": "Composition.encounter",
+        "min": 0,
+        "max": "1",
+        "short": "Contesto dell'atto descritto",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLEncounterCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.event",
+        "path": "Composition.event",
+        "min": 0,
+        "max": "*",
+        "short": "Riferimento all'atto di pianificazione o attivazione dell'iniziativa"
+      },
+      {
+        "id": "Composition.section",
+        "path": "Composition.section",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "code"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:lettera",
+        "path": "Composition.section",
+        "sliceName": "lettera",
+        "short": "Lettera di invito per vaccinazione",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:lettera.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:lettera.code",
+        "path": "Composition.section.code",
+        "min": 1,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:lettera.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "min": 1,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "112069-0"
+      },
+      {
+        "id": "Composition.section:lettera.code.coding.system",
+        "path": "Composition.section.code.coding.system",
+        "min": 1,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:lettera.code.coding.version",
+        "path": "Composition.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:lettera.code.coding.display",
+        "path": "Composition.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice",
+        "fixedString": "Immunization invitation letter - Narrative Preventive medicine"
+      },
+      {
+        "id": "Composition.section:lettera.text",
+        "path": "Composition.section.text",
+        "min": 1,
+        "max": "1",
+        "short": "Sintesi testuale della sezione"
+      },
+      {
+        "id": "Composition.section:lettera.entry",
+        "path": "Composition.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:lettera.entry:encounter",
+        "path": "Composition.section.entry",
+        "sliceName": "encounter",
+        "short": "Appuntamento (Encounter)",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLEncounterCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:lettera.entry:communication",
+        "path": "Composition.section.entry",
+        "sliceName": "communication",
+        "short": "Lettera di invito per vaccinazione (Communication)",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCommunicationINVVACC"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:invitoPrecedente",
+        "path": "Composition.section",
+        "sliceName": "invitoPrecedente",
+        "short": "Riferimento a invito precedente",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:invitoPrecedente.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:invitoPrecedente.code",
+        "path": "Composition.section.code",
+        "min": 1,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:invitoPrecedente.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "min": 1,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "55107-7"
+      },
+      {
+        "id": "Composition.section:invitoPrecedente.code.coding.system",
+        "path": "Composition.section.code.coding.system",
+        "min": 1,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:invitoPrecedente.code.coding.version",
+        "path": "Composition.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:invitoPrecedente.code.coding.display",
+        "path": "Composition.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice",
+        "fixedString": "External documents"
+      },
+      {
+        "id": "Composition.section:invitoPrecedente.text",
+        "path": "Composition.section.text",
+        "min": 0,
+        "max": "1",
+        "short": "Sintesi testuale della sezione"
+      },
+      {
+        "id": "Composition.section:invitoPrecedente.entry",
+        "path": "Composition.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:invitoPrecedente.entry:communication",
+        "path": "Composition.section.entry",
+        "sliceName": "communication",
+        "short": "Invito precedente (Communication)",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCommunicationINVVACC"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

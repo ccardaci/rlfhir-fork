@@ -880,6 +880,66 @@
       <td>Indagini radiologiche precedenti</td>
       <td>{{link:ImagingStudy/Example-ImagingStudy-1-RAP}}</td>
     </tr>
+    <tr>
+      <td>INVVACC</td>
+      <td>ImmunizationRecommendation</td>
+      <td>Raccomandazione vaccinale (invito attuale)</td>
+      <td>{{link:ImmunizationRecommendation/Example-ImmunizationRecommendation-1-INVVACC}}</td>
+    </tr>
+    <tr>
+      <td>INVVACC</td>
+      <td>ImmunizationRecommendation</td>
+      <td>Raccomandazione vaccinale (invito precedente)</td>
+      <td>{{link:ImmunizationRecommendation/Example-ImmunizationRecommendation-2-INVVACC}}</td>
+    </tr>
+    <tr>
+      <td>INVVACC</td>
+      <td>Communication</td>
+      <td>Lettera di invito (invito precedente)</td>
+      <td>{{link:Communication/Example-Communication-2-INVVACC}}</td>
+    </tr>
+    <tr>
+      <td>INVVACC</td>
+      <td>Communication</td>
+      <td>Lettera di invito (invito attuale)</td>
+      <td>{{link:Communication/Example-Communication-1-INVVACC}}</td>
+    </tr>
+    <tr>
+      <td>INVVACC</td>
+      <td>Composition</td>
+      <td>Lettera di invito</td>
+      <td>{{link:Composition/Example-Composition-1-INVVACC}}</td>
+    </tr>
+    <tr>
+      <td>INVSCR</td>
+      <td>Procedure</td>
+      <td>Prestazione di screening da eseguire (invito attuale)</td>
+      <td>{{link:Procedure/Example-Procedure-1-INVSCR}}</td>
+    </tr>
+    <tr>
+      <td>INVSCR</td>
+      <td>Procedure</td>
+      <td>Prestazione di screening da eseguire (invito precedente)</td>
+      <td>{{link:Procedure/Example-Procedure-2-INVSCR}}</td>
+    </tr>
+    <tr>
+      <td>INVSCR</td>
+      <td>Communication</td>
+      <td>Lettera di invito (invito precedente)</td>
+      <td>{{link:Communication/Example-Communication-2-INVSCR}}</td>
+    </tr>
+    <tr>
+      <td>INVSCR</td>
+      <td>Communication</td>
+      <td>Lettera di invito (invito attuale)</td>
+      <td>{{link:Communication/Example-Communication-1-INVSCR}}</td>
+    </tr>
+    <tr>
+      <td>INVSCR</td>
+      <td>Composition</td>
+      <td>Lettera di invito</td>
+      <td>{{link:Composition/Example-Composition-1-INVSCR}}</td>
+    </tr>
   </tbody>
 </table>
   </body>

@@ -908,7 +908,7 @@
             Profilo che descrive header e body della Tessera per il Portatore di Impianto
           </td>
           <td>
-            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCompositionPti}}
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCompositionTPI}}
           </td>
         </tr>
         <tr>
@@ -1990,7 +1990,7 @@
             {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLSpecimenRAP}}
           </td>
         </tr>
-        <tr>
+        <tr> 
           <td>RAP</td>
           <td>
             {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLImagingStudyRAP.page.md}}
@@ -2003,6 +2003,96 @@
           </td>
           <td>
             {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImagingStudyRAP}}
+          </td>
+        </tr>
+        <tr>
+          <td>INVVACC</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLCompositionINVVACC.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/composition.html">Composition</a>
+          </td>
+          <td>
+            Profilo che descrive header e body della Lettera di invito per Vaccinazione
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCompositionINVVACC}}
+          </td>
+        </tr>
+        <tr>
+          <td>INVVACC</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLCommunicationINVVACC.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/communication.html">Communication</a>
+          </td>
+          <td>
+            Profilo che descrive la comunicazione (lettera di invito) di vaccinazione
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCommunicationINVVACC}}
+          </td>
+        </tr>
+        <tr>
+          <td>INVVACC</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLImmunizationRecommendationINVVACC.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/immunizationrecommendation.html">ImmunizationRecommendation</a>
+          </td>
+          <td>
+            Profilo che descrive la raccomandazione vaccinale oggetto della lettera di invito: malattia bersaglio, numero di dose e stato della raccomandazione
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImmunizationRecommendationINVVACC}}
+          </td>
+        </tr>
+        <tr>
+          <td>INVSCR</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLCompositionINVSCR.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/composition.html">Composition</a>
+          </td>
+          <td>
+            Profilo che descrive header e body della Lettera di invito per screening o ad altri percorsi di prevenzione
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCompositionINVSCR}}
+          </td>
+        </tr>
+        <tr>
+          <td>INVSCR</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLCommunicationINVSCR.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/communication.html">Communication</a>
+          </td>
+          <td>
+            Profilo che descrive la comunicazione (lettera di invito) allo screening
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCommunicationINVSCR}}
+          </td>
+        </tr>
+        <tr>
+          <td>INVSCR</td>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLProcedureINVSCR.page.md}}
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/procedure.html">Procedure</a>
+          </td>
+          <td>
+            Profilo che descrive la prestazione di screening da eseguire, indicata nella lettera di invito
+          </td>
+          <td>
+            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProcedureINVSCR}}
           </td>
         </tr>
       </tbody>

@@ -1,0 +1,26 @@
+{
+  "resourceType": "Procedure",
+  "id": "Example-Procedure-1-INVSCR",
+  "meta": {
+    "lastUpdated": "2026-12-15T10:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProcedureINVSCR"
+    ],
+    "versionId": "1"
+  },
+  "status": "not-done",
+  "subject": {
+    "reference": "Patient/a1b2c3d4-1234-5678-9abc-def012345678",
+    "display": "Maria Rossi"
+  },
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "71651007",
+        "display": "Mammografia"
+      }
+    ],
+    "text": "Mammografia di screening"
+  }
+}

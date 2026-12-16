@@ -1,0 +1,96 @@
+{
+  "resourceType": "StructureDefinition",
+  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImmunizationRecommendationINVVACC",
+  "name": "RLImmunizationRecommendationINVVACC",
+  "title": "ImmunizationRecommendation INVVACC",
+  "status": "draft",
+  "date": "2026-12-15",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "ImmunizationRecommendation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "ImmunizationRecommendation",
+        "path": "ImmunizationRecommendation",
+        "short": "Raccomandazione vaccinale della lettera di invito"
+      },
+      {
+        "id": "ImmunizationRecommendation.patient",
+        "path": "ImmunizationRecommendation.patient",
+        "min": 1,
+        "max": "1",
+        "short": "Paziente a cui si riferisce la raccomandazione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ImmunizationRecommendation.recommendation.targetDisease",
+        "path": "ImmunizationRecommendation.recommendation.targetDisease",
+        "min": 0,
+        "max": "1",
+        "short": "Codice malattia oggetto dell'immunizzazione"
+      },
+      {
+        "id": "ImmunizationRecommendation.recommendation.targetDisease.coding.code",
+        "path": "ImmunizationRecommendation.recommendation.targetDisease.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "75323-6"
+      },
+      {
+        "id": "ImmunizationRecommendation.recommendation.targetDisease.coding.system",
+        "path": "ImmunizationRecommendation.recommendation.targetDisease.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "ImmunizationRecommendation.recommendation.targetDisease.coding.version",
+        "path": "ImmunizationRecommendation.recommendation.targetDisease.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "ImmunizationRecommendation.recommendation.targetDisease.coding.display",
+        "path": "ImmunizationRecommendation.recommendation.targetDisease.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice",
+        "fixedString": "Condizione"
+      },
+      {
+        "id": "ImmunizationRecommendation.recommendation.doseNumber[x]",
+        "path": "ImmunizationRecommendation.recommendation.doseNumber[x]",
+        "min": 0,
+        "max": "1",
+        "short": "Numero di dose raccomandata nella serie vaccinale",
+        "type": [
+          {
+            "code": "positiveInt"
+          }
+        ]
+      },
+      {
+        "id": "ImmunizationRecommendation.recommendation.forecastStatus",
+        "path": "ImmunizationRecommendation.recommendation.forecastStatus",
+        "min": 1,
+        "max": "1",
+        "short": "Stato della raccomandazione"
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "resourceType": "StructureDefinition",
+  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCommunicationINVSCR",
+  "name": "RLCommunicationINVSCR",
+  "title": "Communication INVSCR",
+  "status": "draft",
+  "date": "2026-12-15",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Communication",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Communication",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Communication",
+        "path": "Communication",
+        "short": "Lettera di invito allo screening"
+      },
+      {
+        "id": "Communication.reasonCode",
+        "path": "Communication.reasonCode",
+        "short": "Finalità del messaggio",
+        "min": 0,
+        "max": "*"
+      },
+      {
+        "id": "Communication.reasonCode.coding.code",
+        "path": "Communication.reasonCode.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "2.16.840.1.113883.3.1937.777.63.11.61"
+      },
+      {
+        "id": "Communication.reasonCode.coding.system",
+        "path": "Communication.reasonCode.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Communication.reasonCode.coding.version",
+        "path": "Communication.reasonCode.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Communication.reasonCode.coding.display",
+        "path": "Communication.reasonCode.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Communication.note",
+        "path": "Communication.note",
+        "min": 0,
+        "max": "*",
+        "short": "Commenti relativi alla comunicazione"
+      },
+      {
+        "id": "Communication.payload",
+        "path": "Communication.payload",
+        "min": 0,
+        "max": "*",
+        "short": "Contenuto della comunicazione"
+      },
+      {
+        "id": "Communication.payload.content[x]",
+        "path": "Communication.payload.content[x]",
+        "min": 1,
+        "max": "1",
+        "short": "Riferimento alla risorsa oggetto della comunicazione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProcedureINVSCR"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Communication.status",
+        "path": "Communication.status",
+        "min": 1,
+        "max": "1",
+        "short": "Stato della comunicazione"
+      },
+      {
+        "id": "Communication.subject",
+        "path": "Communication.subject",
+        "min": 0,
+        "max": "1",
+        "short": "Paziente a cui fa riferimento la lettera",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Communication.inResponseTo",
+        "path": "Communication.inResponseTo",
+        "min": 0,
+        "max": "*",
+        "short": "Riferimento alla comunicazione/lettera precedente",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCommunicationINVSCR"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "resourceType": "Communication",
+  "id": "Example-Communication-1-INVSCR",
+  "meta": {
+    "lastUpdated": "2026-12-15T10:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCommunicationINVSCR"
+    ],
+    "versionId": "1"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/a1b2c3d4-1234-5678-9abc-def012345678",
+    "display": "Maria Rossi"
+  },
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "system": "http://loinc.org",
+          "code": "2.16.840.1.113883.3.1937.777.63.11.61",
+          "display": "Lettera di invito allo screening"
+        }
+      ]
+    }
+  ],
+  "note": [
+    {
+      "text": "Secondo invito allo screening mammografico."
+    }
+  ],
+  "payload": [
+    {
+      "contentReference": {
+        "reference": "Procedure/Example-Procedure-1-INVSCR"
+      }
+    }
+  ],
+  "inResponseTo": [
+    {
+      "reference": "Communication/Example-Communication-2-INVSCR"
+    }
+  ]
+}

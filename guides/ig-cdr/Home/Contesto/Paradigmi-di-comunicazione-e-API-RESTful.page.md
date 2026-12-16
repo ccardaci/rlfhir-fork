@@ -14,35 +14,26 @@ L'accesso ai servizi di consultazione avviene tramite **credenziale**, con una m
 
 | Fruitore       | Tipo di credenziale | Descrizione                                   |
 | -------------- | ------------------- | --------------------------------------------- |
-| Assistito      | Credenziale SAML    | [DA DEFINIRE: modalità di ottenimento]        |
-| Professionista | ACTIVCRED           | [DA DEFINIRE: modalità di ottenimento]        |
+| Assistito      | Credenziale SAML    | Gli endpoint con prefisso assistito- richiedono una credenziale SAML.        |
+| Professionista | ACTIVCRED           | Gli endpoint con prefisso professionista- richiedono una credenziale ACTIVCRED.       |
 
 Le chiamate devono contenere i seguenti header:
 
 | Nome header   | Valore                | Descrizione                                                                   |
 | ------------- | --------------------- | ----------------------------------------------------------------------------- |
-| [DA DEFINIRE] | `<credenziale>`       | Credenziale SAML (fruitore Assistito) o ACTIVCRED (fruitore Professionista)   |
+| SAML/ACTIVCRED | `<credenziale>`       | Credenziale SAML (fruitore Assistito) o ACTIVCRED (fruitore Professionista)   |
 | Accept        | application/json      | Formato della risposta                                                        |
-
-## 1.1 Fruitore Assistito: credenziale SAML
-
-Gli endpoint con prefisso `assistito-` richiedono una credenziale SAML.
-
-
-## 1.2 Fruitore Professionista: ACTIVCRED
-
-Gli endpoint con prefisso `professionista-` richiedono una credenziale ACTIVCRED.
 
 # 2. Paradigma FHIR RESTful
 
 Il CDR espone un livello di consultazione basato su risorse FHIR.
 
-Le ricerche avvengono tramite chiamate HTTP GET con parametri di ricerca FHIR e restituiscono un Bundle di tipo `searchset`. Quasi tutti i servizi richiedono i parametri `_revinclude=Composition:entry` e `_revinclude:iterate=DocumentReference:related`, così che il risultato includa anche la Composition e la DocumentReference del documento da cui proviene il dato.
+Le ricerche avvengono tramite chiamate HTTP GET con parametri di ricerca FHIR e restituiscono un Bundle di tipo `searchset`. Il recupero del documento da cui provengono i dati richiesti necessitano dei parametri `_revinclude=Composition:entry` e `_revinclude:iterate=DocumentReference:related`, così che il risultato includa anche la Composition e la DocumentReference che contengono i metadati e i dati del documento da cui proviene il dato.
 
 ## 2.1 Endpoint FHIR
 
 ```
-<BASE_PATH> = [DA DEFINIRE]
+<BASE_PATH> = [api in corso di censimento]
 ```
 
 Esempio di chiamata:
@@ -57,48 +48,69 @@ L'elenco delle API di consultazione è il seguente.
 
 | Metodo | URL | Fruitore | Profilo RL |
 | ------ | --- | -------- | ---------- |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Condition` | Assistito | RLConditionCore |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi/Condition` | Professionista | RLConditionCore |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-ricovero-ps/Condition` | Professionista | RLConditionCore |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Condition` | Professionista | RLConditionCore |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/AllergyIntolerance` | Assistito | RLAllergyIntoleranceCore |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/AllergyIntolerance` | Assistito | RLAllergyIntoleranceCore |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/AllergyIntolerance` | Professionista | RLAllergyIntoleranceCore |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/AllergyIntolerance` | Professionista | RLAllergyIntoleranceCore |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/MedicationStatement` | Assistito | RLMedicationStatementTerapiaFarmacologica |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/MedicationStatement` | Professionista | RLMedicationStatementTerapiaFarmacologica |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Condition` | Assistito | RLConditionCore<br>RLConditionCondizioniErogabilitaPti<br>RLConditionCriteriEsclusionePti<br>RLConditionPAI |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi/Condition` | Professionista | RLConditionCore<br>RLConditionCondizioniErogabilitaPti<br>RLConditionCriteriEsclusionePti<br>RLConditionPAI |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-ricovero-ps/Condition` | Professionista | RLConditionCore<br>RLConditionCondizioniErogabilitaPti<br>RLConditionCriteriEsclusionePti<br>RLConditionPAI |
+| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Condition` | Professionista | RLConditionCore<br>RLConditionCondizioniErogabilitaPti<br>RLConditionCriteriEsclusionePti<br>RLConditionPAI |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/AllergyIntolerance` | Assistito | RLAllergyIntoleranceCore<br>RLAllergyIntolerancePAI |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/AllergyIntolerance` | Assistito | RLAllergyIntoleranceCore<br>RLAllergyIntolerancePAI |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/AllergyIntolerance` | Professionista | RLAllergyIntoleranceCore<br>RLAllergyIntolerancePAI |
+| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/AllergyIntolerance` | Professionista | RLAllergyIntoleranceCore<br>RLAllergyIntolerancePAI |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/MedicationStatement` | Assistito | RLMedicationStatementTerapiaFarmacologica<br>RLMedicationStatementTerapiaInAttoRSA<br>RLMedicationStatementTerapiePSS<br>RLMedicationStatementAssenzaTerapiePSS<br>RLMedicationStatementTerapieFarmacologichePregresseRAP<br>RLMedicationStatementTerapiaOncologicaPregressaRAP |
+| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/MedicationStatement` | Professionista | RLMedicationStatementTerapiaFarmacologica<br>RLMedicationStatementTerapiaInAttoRSA<br>RLMedicationStatementTerapiePSS<br>RLMedicationStatementAssenzaTerapiePSS<br>RLMedicationStatementTerapieFarmacologichePregresseRAP<br>RLMedicationStatementTerapiaOncologicaPregressaRAP |
 | GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/MedicationDispense` | Assistito | — |
 | GET | `<BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/MedicationDispense` | Assistito | — |
 | GET | `<BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/MedicationDispense` | Professionista | — |
 | GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/MedicationDispense` | Professionista | — |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/MedicationRequest` | Assistito | — |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/MedicationRequest` | Professionista | — |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/MedicationAdministration` | Assistito | — |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/MedicationAdministration` | Professionista | — |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Observation` | Assistito | RLObservationDecorsoClinico, RLObservationQuesitoDiagnostico, RLObservationComplicanzeRad, RLObservationPrecedentiEsamiEseguitiRad, RLObservationEsameEseguitoRad |
-| GET | `<BASE_PATH>/v1/assistito-visualizzazione-andamento-dati-clinici/Observation` | Assistito | RLObservationDecorsoClinico, RLObservationQuesitoDiagnostico, RLObservationComplicanzeRad, RLObservationPrecedentiEsamiEseguitiRad, RLObservationEsameEseguitoRad |
-| GET | `<BASE_PATH>/v1/professionista-visualizzazione-andamento-dati-clinici/Observation` | Professionista | RLObservationDecorsoClinico, RLObservationQuesitoDiagnostico, RLObservationComplicanzeRad, RLObservationPrecedentiEsamiEseguitiRad, RLObservationEsameEseguitoRad |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Observation` | Professionista | RLObservationDecorsoClinico, RLObservationQuesitoDiagnostico, RLObservationComplicanzeRad, RLObservationPrecedentiEsamiEseguitiRad, RLObservationEsameEseguitoRad |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/Observation` | Assistito | RLObservationDecorsoClinico, RLObservationQuesitoDiagnostico, RLObservationComplicanzeRad, RLObservationPrecedentiEsamiEseguitiRad, RLObservationEsameEseguitoRad |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/Observation` | Professionista | RLObservationDecorsoClinico, RLObservationQuesitoDiagnostico, RLObservationComplicanzeRad, RLObservationPrecedentiEsamiEseguitiRad, RLObservationEsameEseguitoRad |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Procedure` | Assistito | — |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Procedure` | Professionista | — |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/DiagnosticReport` | Assistito | — |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/DiagnosticReport` | Professionista | — |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Immunization` | Assistito | — |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-vaccinazioni/Immunization` | Professionista | — |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/Immunization` | Assistito | — |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/Immunization` | Professionista | — |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Immunization` | Professionista | — |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/MedicationRequest` | Assistito | RLMedicationRequestPti<br>RLMedicationRequestDimissioneLdo<br>RLMedicationRequestRicoveroLdo<br>RLMedicationRequestTerapiaDimissioneVPS<br>RLMedicationRequestTerapiaFarmacoInPSVPS<br>RLMedicationRequestTerapiaConsigliataRSA<br>RLMedicationRequestProgrammazione_PAI<br>RLMedicationRequestPianoDiCuraPSS |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/MedicationRequest` | Professionista | RLMedicationRequestPti<br>RLMedicationRequestDimissioneLdo<br>RLMedicationRequestRicoveroLdo<br>RLMedicationRequestTerapiaDimissioneVPS<br>RLMedicationRequestTerapiaFarmacoInPSVPS<br>RLMedicationRequestTerapiaConsigliataRSA<br>RLMedicationRequestProgrammazione_PAI<br>RLMedicationRequestPianoDiCuraPSS |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/MedicationAdministration` | Assistito | RLMedicationAdministrationRicoveroLdo<br>RLMedicationAdministrationTerapiaInPSVPS<br>RLMedicationAdministrationPrestazioniRSA<br>RLMedicationAdministrationTerapiaConsigliataRSA |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/MedicationAdministration` | Professionista | RLMedicationAdministrationRicoveroLdo<br>RLMedicationAdministrationTerapiaInPSVPS<br>RLMedicationAdministrationPrestazioniRSA<br>RLMedicationAdministrationTerapiaConsigliataRSA |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Observation` | Assistito | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
+| GET | `<BASE_PATH>/v1/assistito-visualizzazione-andamento-dati-clinici/Observation` | Assistito | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
+| GET | `<BASE_PATH>/v1/professionista-visualizzazione-andamento-dati-clinici/Observation` | Professionista | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
+| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Observation` | Professionista | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/Observation` | Assistito | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/Observation` | Professionista | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Procedure` | Assistito | RLProcedureLdo<br>RLProcedurePAI<br>RLProcedureProtesiImpiantiAusiliPSS<br>RLProcedureTrattamentiPSS<br>RLProcedureTrattamentiPregressiRAP<br>RLProcedureProceduraCampioneRAP |
+| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Procedure` | Professionista | RLProcedureLdo<br>RLProcedurePAI<br>RLProcedureProtesiImpiantiAusiliPSS<br>RLProcedureTrattamentiPSS<br>RLProcedureTrattamentiPregressiRAP<br>RLProcedureProceduraCampioneRAP |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/DiagnosticReport` | Assistito | RLDiagnosticReportEsamiLaboratorioPSS |
+| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/DiagnosticReport` | Professionista | RLDiagnosticReportEsamiLaboratorioPSS |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Immunization` | Assistito | RLImmunizationEsoneroVACC<br>RLImmunizationVACC<br>RLImmunizationVaccinazioniPSS |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-vaccinazioni/Immunization` | Professionista | RLImmunizationEsoneroVACC<br>RLImmunizationVACC<br>RLImmunizationVaccinazioniPSS |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/Immunization` | Assistito | RLImmunizationEsoneroVACC<br>RLImmunizationVACC<br>RLImmunizationVaccinazioniPSS |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/Immunization` | Professionista | RLImmunizationEsoneroVACC<br>RLImmunizationVACC<br>RLImmunizationVaccinazioniPSS |
+| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Immunization` | Professionista | RLImmunizationEsoneroVACC<br>RLImmunizationVACC<br>RLImmunizationVaccinazioniPSS |
 | GET | `<BASE_PATH>/v1/professionista-consultazione-dati-vaccinazioni/ImmunizationRecommendation` | Professionista | — |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi/Encounter` | Assistito | RLEncounterCore |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi/Encounter` | Professionista | RLEncounterCore |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-ricovero-ps/Encounter` | Professionista | RLEncounterCore |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-prestazioni/Encounter` | Professionista | RLEncounterCore |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/ImagingStudy` | Assistito | RLImagingStudyRAD |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/ImagingStudy` | Professionista | RLImagingStudyRAD |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi/Encounter` | Assistito | RLEncounterCore<br>RLEncounterPAI |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi/Encounter` | Professionista | RLEncounterCore<br>RLEncounterPAI |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-ricovero-ps/Encounter` | Professionista | RLEncounterCore<br>RLEncounterPAI |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-prestazioni/Encounter` | Professionista | RLEncounterCore<br>RLEncounterPAI |
+| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/ImagingStudy` | Assistito | RLImagingStudyRAD<br>RLImagingStudyRAP |
+| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/ImagingStudy` | Professionista | RLImagingStudyRAD<br>RLImagingStudyRAP |
 | GET | `<BASE_PATH>/v1/professionista-consultazione-dati-ricovero-ps/Location` | Professionista | RLLocationCore |
 | GET | `<BASE_PATH>/v1/assistito-consultazione-dati-accesso/AuditEvent` | Assistito | — |
+
+I seguenti profili non hanno un endpoint di consultazione dedicato nell'elenco precedente. Le risorse `Composition` sono restituite insieme ai dati richiesti tramite il parametro `_revinclude=Composition:entry`.
+
+| Risorsa | Profilo RL |
+| ------- | ---------- |
+| CarePlan | RLCarePlanPti<br>RLCarePlanPianoCuraDimissioneVPS<br>RLCarePlanPAI<br>RLCarePlanPianoDiCuraPSS |
+| ChargeItem | RLChargeItemPAI |
+| CommunicationRequest | RLCommunicationRequestProgrammazionePAI |
+| Composition | RLCompositionRAD<br>RLCompositionPti<br>RLCompositionLdo<br>RLCompositionVPS<br>RLCompositionCertificatoVACC<br>RLCompositionSchedaVACC<br>RLCompositionTPI<br>RLCompositionRSA<br>RLCompositionPAI<br>RLCompositionPSS<br>RLCompositionRAP |
+| Coverage | RLCoverageEsenzioniPSS |
+| Device | RLDeviceTPI |
+| DeviceRequest | RLDeviceRequestProgrammazionePAI |
+| DeviceUseStatement | RLDeviceUseStatementTPI |
+| FamilyMemberHistory | RLFamilyMemberHistoryCore |
+| Goal | RLGoalPAI |
+| Media | RLMediaRAP |
+| Medication | RLMedicationPti<br>RLMedicationTerapiaConsigliataRSA<br>RLMedicationProgrammazionePAI<br>RLMedicationTerapieFarmacologichePregresseRAP |
+| Organization | RLOrganizationErogatorePAI |
+| OrganizationAffiliation | RLOrganizationAffiliationRetiPatologiaPAI |
+| ServiceRequest | RLServiceRequestCore<br>RLServiceRequestProgrammazionePAI |
+| Specimen | RLSpecimenRAP |
 
 # 3. Dettaglio dei servizi di consultazione
 

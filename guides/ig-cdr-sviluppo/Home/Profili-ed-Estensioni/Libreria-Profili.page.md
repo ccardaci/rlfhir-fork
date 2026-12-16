@@ -2099,39 +2099,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlprovenancelabreport.page.md?version=current">
-            RLProvenanceLabReport
-      </a>
-          </td>
-          <td>
-            <a href="http://hl7.org/fhir/R4/provenance.html">Provenance</a>
-          </td>
-          <td>
-            Profilo che descrive le informazioni della fonte del dato estratto da un referto di laboratorio
-          </td>
-          <td>
-            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProvenanceLab}}
-          </td>
-        </tr>
-        <tr>
-          <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlbundlerispostalabreport.page.md?version=current">
-            RLBundleRispostaLabReport
-      </a>
-          </td>
-          <td>
-            <a href="http://hl7.org/fhir/R4/bundle.html">Bundle</a>
-          </td>
-          <td>
-            Profilo che descrive il contenuto informativo del report di un referto di laboratorio
-          </td>
-          <td>
-            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/bundle-it-lab}}
-          </td>
-        </tr>
-        <tr>
-          <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlcompositionlabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlcompositionlabreport.page.md?version=current">
             RLCompositionLabReport
       </a>
           </td>
@@ -2147,7 +2115,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rldevicelabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rldevicelabreport.page.md?version=current">
             RLDeviceLabReport
       </a>
           </td>
@@ -2163,7 +2131,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rldiagnosticreportlabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rldiagnosticreportlabreport.page.md?version=current">
             RLDiagnosticReportLabReport
       </a>
           </td>
@@ -2179,7 +2147,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlencounterlabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlencounterlabreport.page.md?version=current">
             RLEncounterLabReport
       </a>
           </td>
@@ -2195,7 +2163,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rllocationlabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rllocationlabreport.page.md?version=current">
             RLLocationLabReport
       </a>
           </td>
@@ -2211,7 +2179,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlmedialabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlmedialabreport.page.md?version=current">
             RLMediaLabReport
       </a>
           </td>
@@ -2227,7 +2195,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlobservationdocumentlabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlobservationdocumentlabreport.page.md?version=current">
             RLObservationDocumentLabReport
       </a>
           </td>
@@ -2243,7 +2211,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlobservationlabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlobservationlabreport.page.md?version=current">
             RLObservationLabReport
       </a>
           </td>
@@ -2259,7 +2227,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlobservationbatterylabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlobservationbatterylabreport.page.md?version=current">
             RLObservationbatteryLabReport
       </a>
           </td>
@@ -2275,7 +2243,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlpatientlabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlpatientlabreport.page.md?version=current">
             RLPatientLabReport
       </a>
           </td>
@@ -2291,7 +2259,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlpractitionerlabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlpractitionerlabreport.page.md?version=current">
             RLPractitionerLabReport
       </a>
           </td>
@@ -2307,7 +2275,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlpractitionerrolelabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlpractitionerrolelabreport.page.md?version=current">
             RLPractitionerRoleLabReport
       </a>
           </td>
@@ -2323,7 +2291,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlpractitionerrolemmgplslabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlpractitionerrolemmgplslabreport.page.md?version=current">
             RLPractitionerRoleMMGPLSLabReport
       </a>
           </td>
@@ -2339,7 +2307,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlservicerequestlabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlservicerequestlabreport.page.md?version=current">
             RLServiceRequestLabReport
       </a>
           </td>
@@ -2355,7 +2323,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlspecimenlabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlspecimenlabreport.page.md?version=current">
             RLSpecimenLabReport
       </a>
           </td>
@@ -2371,7 +2339,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlsubstancelabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlsubstancelabreport.page.md?version=current">
             RLSubstanceLabReport
       </a>
           </td>
@@ -2387,7 +2355,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlorganizationoperatorelabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlorganizationoperatorelabreport.page.md?version=current">
             RLOrganizationOperatoreLabReport
       </a>
           </td>
@@ -2403,7 +2371,7 @@
         </tr>
         <tr>
           <td>LAB</td>
-          <td><a href="https://simplifier.net/guide/SLUG-GUIDA-LAB/home/profili-ed-estensioni/raccolta-profili/rlorganizationlabreport.page.md?version=current">
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlorganizationlabreport.page.md?version=current">
             RLOrganizationLabReport
       </a>
           </td>

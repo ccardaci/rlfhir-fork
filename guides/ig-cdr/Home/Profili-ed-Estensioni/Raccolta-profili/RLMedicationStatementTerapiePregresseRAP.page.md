@@ -1,4 +1,4 @@
-# RLMedicationStatementTerapieFarmacologichePregresseRAP
+# RLMedicationStatementTerapiePregresseRAP
 
 - [RLMedicationStatementTerapieFarmacologichePregresseRAP](#RLMedicationStatementTerapieFarmacologichePregresseRAP)
   - [Descrizione](#descrizione)

@@ -206,19 +206,20 @@
             {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationComplicanzeRad}}
           </td>
         </tr>
- <td>RAD</td>
- <td>
- {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLImagingStudyRad.page.md}}
- </td>
- <td>
- <a href="http://hl7.org/fhir/R4/imagingstudy.html">ImagingStudy</a>
- </td>
- <td>
- Profilo che descrive lo studio DICOM associato al referto di radiologia
- </td>
- <td>
- {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImagingStudyRad}}
- </td>
+ <tr>
+  <td>RAD</td>
+  <td>
+  {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLImagingStudyRad.page.md}}
+  </td>
+  <td>
+  <a href="http://hl7.org/fhir/R4/imagingstudy.html">ImagingStudy</a>
+  </td>
+  <td>
+  Profilo che descrive lo studio DICOM associato al referto di radiologia
+  </td>
+  <td>
+  {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImagingStudyRad}}
+  </td>
 </tr>
 <tr>
  <td>RAD</td>
@@ -1646,6 +1647,7 @@
             {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationAssensoDissensoDonazioneOrganiPSS}}
           </td>
         </tr>
+        <tr>
           <td>PSS</td>
           <td> 
             {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLProcedureProtesiImpiantiAusiliPSS.page.md}}
@@ -2093,6 +2095,294 @@
           </td>
           <td>
             {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProcedureINVSCR}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlcompositionlabreport.page.md?version=current">
+            RLCompositionLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/composition.html">Composition</a>
+          </td>
+          <td>
+            Profilo che descrive il referto di laboratorio
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/composition-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rldevicelabreport.page.md?version=current">
+            RLDeviceLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/device.html">Device</a>
+          </td>
+          <td>
+            Profilo che descrive un dispositivo mediante il profilo della risorsa Device per il referto di laboratorio.
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/device-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rldiagnosticreportlabreport.page.md?version=current">
+            RLDiagnosticReportLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/diagnosticreport.html">Diagnostic Report</a>
+          </td>
+          <td>
+            Profilo per descrivere le informazioni cliniche mediante il profilo DiagnosticReport
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/diagnosticreport-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlencounterlabreport.page.md?version=current">
+            RLEncounterLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/encounter.html">Encounter</a>
+          </td>
+          <td>
+            Questo profilo riporta la descrizione dei dati relativi all'incontro per la specifica richiesta tramite il profilo della risorsa Encounter per il referto di laboratorio.
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/encounter-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rllocationlabreport.page.md?version=current">
+            RLLocationLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/location.html">Location</a>
+          </td>
+          <td>
+            Profilo per descrivere le informazioni relative all'edificio di una struttura ospedaliera.
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/location-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlmedialabreport.page.md?version=current">
+            RLMediaLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/media.html">Media</a>
+          </td>
+          <td>
+            Profilo per descrivere le informazioni relative ai contenuti multimediali di un referto di laboratorio
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/media-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlobservationdocumentlabreport.page.md?version=current">
+            RLObservationDocumentLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+          </td>
+          <td>
+            Profilo per descrivere le rilevazioni cliniche effettuate su un paziente per un referto di laboratorio.
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/observation-doc-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlobservationlabreport.page.md?version=current">
+            RLObservationLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+          </td>
+          <td>
+            Profilo per descrivere le rilevazioni cliniche effettuate su un paziente
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/observation-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlobservationbatterylabreport.page.md?version=current">
+            RLObservationbatteryLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+          </td>
+          <td>
+            Profilo per descrivere un insieme di esami per il referto di laboratorio
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/observation-grouping-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlpatientlabreport.page.md?version=current">
+            RLPatientLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/patient.html">Patient</a>
+          </td>
+          <td>
+            Profilo per descrivere informazioni anagrafiche di base del paziente
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/patient-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlpractitionerlabreport.page.md?version=current">
+            RLPractitionerLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/practitioner.html">Practitioner</a>
+          </td>
+          <td>
+            Profilo per descrivere informazioni sull'operatore medico sanitario.
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/practitioner-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlpractitionerrolelabreport.page.md?version=current">
+            RLPractitionerRoleLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/practitionerrole.html">Practitioner Role</a>
+          </td>
+          <td>
+            Profilo per descrivere il ruolo dell'operatore medico sanitario.
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/practitionerrole-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlpractitionerrolemmgplslabreport.page.md?version=current">
+            RLPractitionerRoleMMGPLSLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/practitionerrole.html">Practitioner Role MMG</a>
+          </td>
+          <td>
+            Profilo per descrivere le informazioni di MMG/PLS per il referto di laboratorio.
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/practitionerrole-MMGPLS-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlservicerequestlabreport.page.md?version=current">
+            RLServiceRequestLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/servicerequest.html">Service Request</a>
+          </td>
+          <td>
+            Profilo per contenere la descrizione delle informazioni della prescrizione per il referto di laboratorio.
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/servicerequest-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlspecimenlabreport.page.md?version=current">
+            RLSpecimenLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/specimen.html">Specimen</a>
+          </td>
+          <td>
+            Profilo per contenere la descrizione delle informazioni del campione per il referto di laboratorio.
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/specimen-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlsubstancelabreport.page.md?version=current">
+            RLSubstanceLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/substance.html">Substance</a>
+          </td>
+          <td>
+            Profilo per contenere la descrizione dell’additivo usato sul campione.
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/substance-additive-specimen-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlorganizationoperatorelabreport.page.md?version=current">
+            RLOrganizationOperatoreLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/organization.html">Organization</a>
+          </td>
+          <td>
+            Profilo per contenere la descrizione delle informazioni relative all’operatore socio/sanitario per il referto di laboratorio.
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/organizationOperatore-it-lab}}
+          </td>
+        </tr>
+        <tr>
+          <td>LAB</td>
+          <td><a href="https://simplifier.net/guide/cdr-lab/home/profili-ed-estensioni/raccolta-profili/rlorganizationlabreport.page.md?version=current">
+            RLOrganizationLabReport
+      </a>
+          </td>
+          <td>
+            <a href="http://hl7.org/fhir/R4/organization.html">Organization</a>
+          </td>
+          <td>
+            Profilo per contenere la descrizione delle informazioni relative all’organizzazione per il referto di laboratorio
+          </td>
+          <td>
+            {{link:http://hl7.it/fhir/lab-report/StructureDefinition/organization-it-lab}}
           </td>
         </tr>
       </tbody>

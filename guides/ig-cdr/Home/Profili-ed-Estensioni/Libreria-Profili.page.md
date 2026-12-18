@@ -1905,7 +1905,7 @@
         <tr>
           <td>RAP</td>
           <td>
-            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLMedicationStatementTerapieFarmacologichePregresseRAP.page.md}}
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLMedicationStatementTerapiePregresseRAP.page.md}}
           </td>
           <td>
             <a href="http://hl7.org/fhir/R4/medicationstatement.html">MedicationStatement</a>

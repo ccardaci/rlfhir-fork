@@ -115,21 +115,6 @@
           </td>
         </tr>
         <tr>
-          <td>RAD</td>
-          <td>
-            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLImagingStudyRAD.page.md}}
-          </td>
-          <td>
-            <a href="http://hl7.org/fhir/R4/imagingstudy.html">ImagingStudy</a>
-          </td>
-          <td>
-            Profilo che descrive studi dicom
-          </td>
-          <td>
-            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImagingStudyRAD}}
-          </td>
-        </tr>
-        <tr>
           <td>CORE</td>
           <td><a href="https://simplifier.net/guide/progetto-fhir-rl-core-sviluppo/home/profili-ed-estensioni/raccolta-profili/rllocationcore.page.md?version=current">
           RLLocationCore
@@ -220,36 +205,6 @@
   <td>
   {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImagingStudyRad}}
   </td>
-</tr>
-<tr>
- <td>RAD</td>
- <td>
- {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLObservationEsameEseguitoRad.page.md}}
- </td>
- <td>
- <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
- </td>
- <td>
- Profilo che descrive l'esame eseguito nel contesto del referto di radiologia
- </td>
- <td>
- {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationEsameEseguitoRad}}
- </td>
-</tr>
-<tr>
- <td>RAD</td>
- <td>
- {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLObservationComplicanzeRad.page.md}}
- </td>
- <td>
- <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
- </td>
- <td>
- Profilo che descrive le complicanze nel contesto del referto di radiologia
- </td>
- <td>
- {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationComplicanzeRad}}
- </td>
 </tr>
 <tr>
  <td>RAD</td>

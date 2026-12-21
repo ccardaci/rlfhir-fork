@@ -19,6 +19,38 @@
         "definition": "Documento FHIR che rappresenta la Tessera per il Portatore di Impianto (TPI) prodotta nell'ambito SISS Regione Lombardia."
       },
       {
+        "id": "Composition.extension:dataEnterer",
+        "path": "Composition.extension",
+        "sliceName": "dataEnterer",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://hl7.it/fhir/StructureDefinition/composition-dataenterer-it"
+            ]
+          }
+        ],
+        "definition": "Persona o dispositivo che trasforma un testo dettato nel documento FHIR."
+      },
+      {
+        "id": "Composition.extension:versionNumber",
+        "path": "Composition.extension",
+        "sliceName": "versionNumber",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber"
+            ]
+          }
+        ],
+        "definition": "Identificatore specifico della versione per la composizione, assegnato quando ciascuna versione viene creata o aggiornata."
+      },
+      {
         "id": "Composition.type",
         "path": "Composition.type",
         "short": "Identifica la tipologia di documento",
@@ -71,37 +103,6 @@
         "definition": "Descrizione leggibile del sistema locale."
       },
       {
-        "id": "Composition.title",
-        "path": "Composition.title",
-        "min": 1,
-        "max": "1",
-        "fixedString": "Tessera per il portatore di impianto",
-        "definition": "L'elemento title specifica il titolo del documento."
-      },
-      {
-        "id": "Composition.date",
-        "path": "Composition.date",
-        "min": 1,
-        "max": "1",
-        "definition": "Giorno e ora della creazione dell'istanza del documento."
-      },
-      {
-        "id": "Composition.extension:dataEnterer",
-        "path": "Composition.extension",
-        "sliceName": "dataEnterer",
-        "min": 0,
-        "max": "*",
-        "type": [
-          {
-            "code": "Extension",
-            "profile": [
-              "http://hl7.it/fhir/StructureDefinition/composition-dataenterer-it"
-            ]
-          }
-        ],
-        "definition": "Persona o dispositivo che trasforma un testo dettato nel documento FHIR."
-      },
-      {
         "id": "Composition.subject",
         "path": "Composition.subject",
         "min": 1,
@@ -116,6 +117,28 @@
         ],
         "definition": "Paziente a cui si riferisce il documento.",
         "comment": "Cardinalità corretta a 1..1 rispetto alla fonte (0..1): il subject è sempre presente in una TPI."
+      },
+      {
+        "id": "Composition.encounter",
+        "path": "Composition.encounter",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLEncounterCore"
+            ]
+          }
+        ],
+        "definition": "Rappresenta coloro coinvolti nell'atto descritto."
+      },
+      {
+        "id": "Composition.date",
+        "path": "Composition.date",
+        "min": 1,
+        "max": "1",
+        "definition": "Giorno e ora della creazione dell'istanza del documento."
       },
       {
         "id": "Composition.author",
@@ -134,19 +157,12 @@
         "comment": "La fonte riportava per questo elemento la stessa definizione di dataEnterer (refuso di copia); sostituita con la definizione standard di author."
       },
       {
-        "id": "Composition.custodian",
-        "path": "Composition.custodian",
-        "min": 0,
+        "id": "Composition.title",
+        "path": "Composition.title",
+        "min": 1,
         "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
-            ]
-          }
-        ],
-        "definition": "Organizzazione responsabile della conservazione dell'originale del documento, al momento della generazione."
+        "fixedString": "Tessera per il portatore di impianto",
+        "definition": "L'elemento title specifica il titolo del documento."
       },
       {
         "id": "Composition.attester",
@@ -197,35 +213,19 @@
         "definition": "Riferimento al firmatario."
       },
       {
-        "id": "Composition.encounter",
-        "path": "Composition.encounter",
+        "id": "Composition.custodian",
+        "path": "Composition.custodian",
         "min": 0,
         "max": "1",
         "type": [
           {
             "code": "Reference",
             "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLEncounterCore"
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
             ]
           }
         ],
-        "definition": "Rappresenta coloro coinvolti nell'atto descritto."
-      },
-      {
-        "id": "Composition.extension:versionNumber",
-        "path": "Composition.extension",
-        "sliceName": "versionNumber",
-        "min": 0,
-        "max": "*",
-        "type": [
-          {
-            "code": "Extension",
-            "profile": [
-              "http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber"
-            ]
-          }
-        ],
-        "definition": "Identificatore specifico della versione per la composizione, assegnato quando ciascuna versione viene creata o aggiornata."
+        "definition": "Organizzazione responsabile della conservazione dell'originale del documento, al momento della generazione."
       },
       {
         "id": "Composition.relatesTo",
@@ -262,6 +262,13 @@
         "min": 1,
         "max": "1",
         "comment": "Cardinalità corretta a 1..1 rispetto alla fonte (0..*): il documento TPI veicola sempre e solo questa sezione con il dispositivo impiantato."
+      },
+      {
+        "id": "Composition.section.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "definition": "Titolo della sezione."
       },
       {
         "id": "Composition.section.code",
@@ -303,13 +310,6 @@
         "min": 0,
         "max": "1",
         "fixedString": "Dispositivo"
-      },
-      {
-        "id": "Composition.section.title",
-        "path": "Composition.section.title",
-        "min": 0,
-        "max": "1",
-        "definition": "Titolo della sezione."
       },
       {
         "id": "Composition.section.text",

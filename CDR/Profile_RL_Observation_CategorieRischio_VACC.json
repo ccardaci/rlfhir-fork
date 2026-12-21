@@ -19,6 +19,15 @@
         "definition": "Identificazione di categorie di soggetti a rischio ai fini vaccinali."
       },
       {
+        "id": "Observation.status",
+        "path": "Observation.status",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final",
+        "definition": "Indica lo stato dell'osservazione.",
+        "comment": "La fonte riportava 'Fixed: completed' (codice non valido per Observation.status); corretto a 'final', coerente col valore letterale status=[\"final\"] in tabella."
+      },
+      {
         "id": "Observation.code",
         "path": "Observation.code",
         "min": 1,
@@ -38,7 +47,12 @@
         "path": "Observation.code.coding.version",
         "min": 0,
         "max": "1",
-        "example": [{"label": "Esempio", "valueString": "LOINC 2.19"}]
+        "example": [
+          {
+            "label": "Esempio",
+            "valueString": "LOINC 2.19"
+          }
+        ]
       },
       {
         "id": "Observation.code.coding.code",
@@ -55,13 +69,19 @@
         "fixedString": "Categorie a rischio"
       },
       {
-        "id": "Observation.status",
-        "path": "Observation.status",
-        "min": 1,
+        "id": "Observation.subject",
+        "path": "Observation.subject",
+        "min": 0,
         "max": "1",
-        "fixedCode": "final",
-        "definition": "Indica lo stato dell'osservazione.",
-        "comment": "La fonte riportava 'Fixed: completed' (codice non valido per Observation.status); corretto a 'final', coerente col valore letterale status=[\"final\"] in tabella."
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ],
+        "definition": "Riferimento al paziente o soggetto dell'osservazione."
       },
       {
         "id": "Observation.referenceRange",
@@ -89,19 +109,6 @@
         "min": 0,
         "max": "1",
         "fixedString": "AVN: Categorie a rischio"
-      },
-      {
-        "id": "Observation.subject",
-        "path": "Observation.subject",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": ["https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"]
-          }
-        ],
-        "definition": "Riferimento al paziente o soggetto dell'osservazione."
       }
     ]
   }

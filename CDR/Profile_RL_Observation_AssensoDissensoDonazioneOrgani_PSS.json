@@ -19,20 +19,20 @@
         "path": "Observation"
       },
       {
+        "id": "Observation.status",
+        "path": "Observation.status",
+        "short": "Indica lo stato dell’osservazione",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final"
+      },
+      {
         "id": "Observation.code",
         "path": "Observation.code",
         "short": "Codice identificativo",
         "comment": "Stesso codice della sezione Assenso/Dissenso Donazione Organi.",
         "min": 1,
         "max": "1"
-      },
-      {
-        "id": "Observation.code.coding.code",
-        "path": "Observation.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "42348-3"
       },
       {
         "id": "Observation.code.coding.system",
@@ -51,28 +51,20 @@
         "max": "1"
       },
       {
+        "id": "Observation.code.coding.code",
+        "path": "Observation.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "42348-3"
+      },
+      {
         "id": "Observation.code.coding.display",
         "path": "Observation.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Dichiarazioni anticipate di trattamento"
-      },
-      {
-        "id": "Observation.status",
-        "path": "Observation.status",
-        "short": "Indica lo stato dell’osservazione",
-        "min": 1,
-        "max": "1",
-        "fixedCode": "final"
-      },
-      {
-        "id": "Observation.note.text",
-        "path": "Observation.note.text",
-        "short": "Assenso o dissenso alla donazione degli organi",
-        "comment": "Riporta il contenuto del text della sezione Assenso/Dissenso Donazione Organi.",
-        "min": 1,
-        "max": "1"
       },
       {
         "id": "Observation.subject",
@@ -88,6 +80,14 @@
             ]
           }
         ]
+      },
+      {
+        "id": "Observation.note.text",
+        "path": "Observation.note.text",
+        "short": "Assenso o dissenso alla donazione degli organi",
+        "comment": "Riporta il contenuto del text della sezione Assenso/Dissenso Donazione Organi.",
+        "min": 1,
+        "max": "1"
       }
     ]
   }

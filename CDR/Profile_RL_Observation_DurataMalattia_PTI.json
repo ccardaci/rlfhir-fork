@@ -98,39 +98,32 @@
         ]
       },
       {
-        "id": "Observation.valueQuantity",
-        "path": "Observation.valueQuantity",
-        "short": "Durata della malattia",
-        "min": 1,
-        "max": "1"
-      },
-      {
-        "id": "Observation.valueQuantity.value",
-        "path": "Observation.valueQuantity.value",
+        "id": "Observation.value[x].value",
+        "path": "Observation.value[x].value",
         "short": "Valore della durata",
         "comment": "CDA2: value/period/@value (ST).",
         "min": 1,
         "max": "1"
       },
       {
-        "id": "Observation.valueQuantity.unit",
-        "path": "Observation.valueQuantity.unit",
+        "id": "Observation.value[x].unit",
+        "path": "Observation.value[x].unit",
         "short": "Unità di misura",
         "min": 0,
         "max": "1",
         "fixedString": "anni"
       },
       {
-        "id": "Observation.valueQuantity.system",
-        "path": "Observation.valueQuantity.system",
+        "id": "Observation.value[x].system",
+        "path": "Observation.value[x].system",
         "short": "Sistema delle unità di misura",
         "min": 0,
         "max": "1",
         "fixedUri": "http://unitsofmeasure.org"
       },
       {
-        "id": "Observation.valueQuantity.code",
-        "path": "Observation.valueQuantity.code",
+        "id": "Observation.value[x].code",
+        "path": "Observation.value[x].code",
         "short": "Codice dell'unità di misura",
         "comment": "CDA2: value/period/@unit = a (UCUM: anno).",
         "min": 0,

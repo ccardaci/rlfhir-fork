@@ -34,6 +34,15 @@
         "definition": "Identifica il sistema di assegnazione dell'ID."
       },
       {
+        "id": "Observation.status",
+        "path": "Observation.status",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final",
+        "definition": "Indica lo stato dell'osservazione.",
+        "comment": "La fonte riportava 'Fixed: completed' (codice non valido per Observation.status); corretto a 'final'."
+      },
+      {
         "id": "Observation.code",
         "path": "Observation.code",
         "min": 1,
@@ -53,7 +62,12 @@
         "path": "Observation.code.coding.version",
         "min": 0,
         "max": "1",
-        "example": [{"label": "Esempio", "valueString": "LOINC 2.19"}]
+        "example": [
+          {
+            "label": "Esempio",
+            "valueString": "LOINC 2.19"
+          }
+        ]
       },
       {
         "id": "Observation.code.coding.code",
@@ -70,13 +84,19 @@
         "fixedString": "Reazione alla vaccinazione"
       },
       {
-        "id": "Observation.status",
-        "path": "Observation.status",
-        "min": 1,
+        "id": "Observation.subject",
+        "path": "Observation.subject",
+        "min": 0,
         "max": "1",
-        "fixedCode": "final",
-        "definition": "Indica lo stato dell'osservazione.",
-        "comment": "La fonte riportava 'Fixed: completed' (codice non valido per Observation.status); corretto a 'final'."
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ],
+        "definition": "Riferimento al paziente o soggetto dell'osservazione."
       },
       {
         "id": "Observation.effective[x]",
@@ -103,13 +123,6 @@
         "definition": "Codice identificativo della reazione avversa."
       },
       {
-        "id": "Observation.value[x].coding.code",
-        "path": "Observation.value[x].coding.code",
-        "min": 0,
-        "max": "1",
-        "short": "Valore del codice (es. CODICE REAZIONE)"
-      },
-      {
         "id": "Observation.value[x].coding.system",
         "path": "Observation.value[x].coding.system",
         "min": 0,
@@ -124,24 +137,18 @@
         "comment": "Opzioni dalla fonte: 'ICD-9CM' | 'Classificazione reazioni avverse'."
       },
       {
+        "id": "Observation.value[x].coding.code",
+        "path": "Observation.value[x].coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice (es. CODICE REAZIONE)"
+      },
+      {
         "id": "Observation.value[x].coding.display",
         "path": "Observation.value[x].coding.display",
         "min": 0,
         "max": "1",
         "short": "Descrizione leggibile del codice (es. DESCRIZIONE REAZIONE)"
-      },
-      {
-        "id": "Observation.subject",
-        "path": "Observation.subject",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": ["https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"]
-          }
-        ],
-        "definition": "Riferimento al paziente o soggetto dell'osservazione."
       }
     ]
   }

@@ -19,19 +19,35 @@
         "path": "Composition"
       },
       {
+        "id": "Composition.extension:versionNumber",
+        "path": "Composition.extension",
+        "sliceName": "versionNumber",
+        "short": "Identificatore specifico della versione per la composizione.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.status",
+        "path": "Composition.status",
+        "short": "Stato del documento.",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final"
+      },
+      {
         "id": "Composition.type",
         "path": "Composition.type",
         "short": "Identifica la tipologia di documento",
         "min": 1,
         "max": "1"
-      },
-      {
-        "id": "Composition.type.coding.code",
-        "path": "Composition.type.coding.code",
-        "short": "Codice LOINC del tipo di documento.",
-        "min": 1,
-        "max": "1",
-        "fixedCode": "60591-5"
       },
       {
         "id": "Composition.type.coding.system",
@@ -50,28 +66,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.type.coding.code",
+        "path": "Composition.type.coding.code",
+        "short": "Codice LOINC del tipo di documento.",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "60591-5"
+      },
+      {
         "id": "Composition.type.coding.display",
         "path": "Composition.type.coding.display",
         "short": "Descrizione leggibile del codice.",
         "min": 0,
         "max": "1",
         "fixedString": "Profilo Sanitario Sintetico"
-      },
-      {
-        "id": "Composition.title",
-        "path": "Composition.title",
-        "short": "L'elemento title specifica il titolo del documento.",
-        "comment": "Valore previsto: Profilo Sanitario Sintetico.",
-        "min": 1,
-        "max": "1"
-      },
-      {
-        "id": "Composition.status",
-        "path": "Composition.status",
-        "short": "Stato del documento.",
-        "min": 1,
-        "max": "1",
-        "fixedCode": "final"
       },
       {
         "id": "Composition.subject",
@@ -87,6 +95,28 @@
             ]
           }
         ]
+      },
+      {
+        "id": "Composition.encounter",
+        "path": "Composition.encounter",
+        "short": "Episodio di cura a cui si riferisce il documento.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLEncounterCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.date",
+        "path": "Composition.date",
+        "short": "Giorno e ora della creazione dell’istanza del documento",
+        "min": 1,
+        "max": "1"
       },
       {
         "id": "Composition.author",
@@ -106,9 +136,10 @@
         ]
       },
       {
-        "id": "Composition.date",
-        "path": "Composition.date",
-        "short": "Giorno e ora della creazione dell’istanza del documento",
+        "id": "Composition.title",
+        "path": "Composition.title",
+        "short": "L'elemento title specifica il titolo del documento.",
+        "comment": "Valore previsto: Profilo Sanitario Sintetico.",
         "min": 1,
         "max": "1"
       },
@@ -137,19 +168,19 @@
         "max": "1"
       },
       {
-        "id": "Composition.attester:legalAuthenticator.time",
-        "path": "Composition.attester.time",
-        "short": "Riferimento temporale della firma.",
-        "min": 1,
-        "max": "1"
-      },
-      {
         "id": "Composition.attester:legalAuthenticator.mode",
         "path": "Composition.attester.mode",
         "short": "Modalità di attestazione",
         "min": 1,
         "max": "1",
         "fixedCode": "legal"
+      },
+      {
+        "id": "Composition.attester:legalAuthenticator.time",
+        "path": "Composition.attester.time",
+        "short": "Riferimento temporale della firma.",
+        "min": 1,
+        "max": "1"
       },
       {
         "id": "Composition.attester:legalAuthenticator.party",
@@ -200,26 +231,19 @@
         ]
       },
       {
-        "id": "Composition.custodian",
-        "path": "Composition.custodian",
-        "short": "Organizzazione responsabile della conservazione dell’originale del documento, al momento della generazione.",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
-            ]
-          }
-        ]
-      },
-      {
         "id": "Composition.attester:caregiver",
         "path": "Composition.attester",
         "sliceName": "caregiver",
         "min": 0,
         "max": "1"
+      },
+      {
+        "id": "Composition.attester:caregiver.mode",
+        "path": "Composition.attester.mode",
+        "short": "Modalità di attestazione",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "personal"
       },
       {
         "id": "Composition.attester:caregiver.party",
@@ -237,24 +261,16 @@
         ]
       },
       {
-        "id": "Composition.attester:caregiver.mode",
-        "path": "Composition.attester.mode",
-        "short": "Modalità di attestazione",
-        "min": 1,
-        "max": "1",
-        "fixedCode": "personal"
-      },
-      {
-        "id": "Composition.encounter",
-        "path": "Composition.encounter",
-        "short": "Episodio di cura a cui si riferisce il documento.",
+        "id": "Composition.custodian",
+        "path": "Composition.custodian",
+        "short": "Organizzazione responsabile della conservazione dell’originale del documento, al momento della generazione.",
         "min": 0,
         "max": "1",
         "type": [
           {
             "code": "Reference",
             "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLEncounterCore"
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
             ]
           }
         ]
@@ -265,22 +281,6 @@
         "short": "Evento di cura del paziente",
         "min": 0,
         "max": "*"
-      },
-      {
-        "id": "Composition.extension:versionNumber",
-        "path": "Composition.extension",
-        "sliceName": "versionNumber",
-        "short": "Identificatore specifico della versione per la composizione.",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "Extension",
-            "profile": [
-              "http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber"
-            ]
-          }
-        ]
       },
       {
         "id": "Composition.section",
@@ -304,19 +304,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:allergieEIntolleranze.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Allergie e Intolleranze.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:allergieEIntolleranze.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:allergieEIntolleranze.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "48765-2"
       },
       {
         "id": "Composition.section:allergieEIntolleranze.code.coding.system",
@@ -335,20 +335,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:allergieEIntolleranze.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "48765-2"
+      },
+      {
         "id": "Composition.section:allergieEIntolleranze.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Allergie, Reazioni avverse"
-      },
-      {
-        "id": "Composition.section:allergieEIntolleranze.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Allergie e Intolleranze.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:allergieEIntolleranze.text",
@@ -380,19 +380,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:terapieFarmacologiche.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Terapie farmacologiche.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:terapieFarmacologiche.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:terapieFarmacologiche.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "10160-0"
       },
       {
         "id": "Composition.section:terapieFarmacologiche.code.coding.system",
@@ -411,20 +411,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:terapieFarmacologiche.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "10160-0"
+      },
+      {
         "id": "Composition.section:terapieFarmacologiche.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "History of Medication use"
-      },
-      {
-        "id": "Composition.section:terapieFarmacologiche.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Terapie farmacologiche.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:terapieFarmacologiche.text",
@@ -458,19 +458,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:vaccinazioni.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Vaccinazioni.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:vaccinazioni.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:vaccinazioni.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "11369-6"
       },
       {
         "id": "Composition.section:vaccinazioni.code.coding.system",
@@ -489,20 +489,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:vaccinazioni.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "11369-6"
+      },
+      {
         "id": "Composition.section:vaccinazioni.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Storia di immunizzazioni"
-      },
-      {
-        "id": "Composition.section:vaccinazioni.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Vaccinazioni.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:vaccinazioni.text",
@@ -534,19 +534,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:listaDeiProblemi.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Lista dei Problemi.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:listaDeiProblemi.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:listaDeiProblemi.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "11450-4"
       },
       {
         "id": "Composition.section:listaDeiProblemi.code.coding.system",
@@ -565,20 +565,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:listaDeiProblemi.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "11450-4"
+      },
+      {
         "id": "Composition.section:listaDeiProblemi.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Lista dei Problemi"
-      },
-      {
-        "id": "Composition.section:listaDeiProblemi.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Lista dei Problemi.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:listaDeiProblemi.text",
@@ -610,19 +610,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:anamnesiFamiliare.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Anamnesi Familiare.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:anamnesiFamiliare.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:anamnesiFamiliare.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "10157-6"
       },
       {
         "id": "Composition.section:anamnesiFamiliare.code.coding.system",
@@ -641,20 +641,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:anamnesiFamiliare.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "10157-6"
+      },
+      {
         "id": "Composition.section:anamnesiFamiliare.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Storia di malattie di membri familiari"
-      },
-      {
-        "id": "Composition.section:anamnesiFamiliare.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Anamnesi Familiare.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:anamnesiFamiliare.text",
@@ -687,19 +687,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:stileDiVita.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Stile di Vita.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:stileDiVita.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:stileDiVita.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "29762-2"
       },
       {
         "id": "Composition.section:stileDiVita.code.coding.system",
@@ -718,20 +718,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:stileDiVita.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "29762-2"
+      },
+      {
         "id": "Composition.section:stileDiVita.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Stile di Vita"
-      },
-      {
-        "id": "Composition.section:stileDiVita.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Stile di Vita.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:stileDiVita.text",
@@ -763,19 +763,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:gravidanzeEParto.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Gravidanze, parti e stato mestruale.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:gravidanzeEParto.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:gravidanzeEParto.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "10162-6"
       },
       {
         "id": "Composition.section:gravidanzeEParto.code.coding.system",
@@ -794,20 +794,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:gravidanzeEParto.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "10162-6"
+      },
+      {
         "id": "Composition.section:gravidanzeEParto.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Storia di gravidanze"
-      },
-      {
-        "id": "Composition.section:gravidanzeEParto.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Gravidanze, parti e stato mestruale.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:gravidanzeEParto.text",
@@ -839,19 +839,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:parametriVitali.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Parametri Vitali.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:parametriVitali.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:parametriVitali.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "8716-3"
       },
       {
         "id": "Composition.section:parametriVitali.code.coding.system",
@@ -870,20 +870,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:parametriVitali.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "8716-3"
+      },
+      {
         "id": "Composition.section:parametriVitali.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Parametri vitali"
-      },
-      {
-        "id": "Composition.section:parametriVitali.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Parametri Vitali.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:parametriVitali.text",
@@ -916,19 +916,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:protesiImpiantiEAusili.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Protesi, impianti e ausili.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:protesiImpiantiEAusili.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:protesiImpiantiEAusili.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "46264-8"
       },
       {
         "id": "Composition.section:protesiImpiantiEAusili.code.coding.system",
@@ -947,20 +947,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:protesiImpiantiEAusili.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "46264-8"
+      },
+      {
         "id": "Composition.section:protesiImpiantiEAusili.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Storia di uso di dispositivi medici"
-      },
-      {
-        "id": "Composition.section:protesiImpiantiEAusili.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Protesi, impianti e ausili.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:protesiImpiantiEAusili.text",
@@ -992,19 +992,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:pianoDiCura.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Piani di Cura.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:pianoDiCura.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:pianoDiCura.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "18776-5"
       },
       {
         "id": "Composition.section:pianoDiCura.code.coding.system",
@@ -1023,20 +1023,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:pianoDiCura.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "18776-5"
+      },
+      {
         "id": "Composition.section:pianoDiCura.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Piano di cura"
-      },
-      {
-        "id": "Composition.section:pianoDiCura.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Piani di Cura.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:pianoDiCura.text",
@@ -1068,19 +1068,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:trattamentiEProcedureTerapeuticheChirurgicheEDiagnostiche.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Trattamenti e procedure terapeutiche, chirurgiche e diagnostiche.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:trattamentiEProcedureTerapeuticheChirurgicheEDiagnostiche.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:trattamentiEProcedureTerapeuticheChirurgicheEDiagnostiche.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "47519-4"
       },
       {
         "id": "Composition.section:trattamentiEProcedureTerapeuticheChirurgicheEDiagnostiche.code.coding.system",
@@ -1099,20 +1099,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:trattamentiEProcedureTerapeuticheChirurgicheEDiagnostiche.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "47519-4"
+      },
+      {
         "id": "Composition.section:trattamentiEProcedureTerapeuticheChirurgicheEDiagnostiche.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Storie di Procedure"
-      },
-      {
-        "id": "Composition.section:trattamentiEProcedureTerapeuticheChirurgicheEDiagnostiche.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Trattamenti e procedure terapeutiche, chirurgiche e diagnostiche.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:trattamentiEProcedureTerapeuticheChirurgicheEDiagnostiche.text",
@@ -1144,19 +1144,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:visiteERicoveri.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Visite e Ricoveri.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:visiteERicoveri.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:visiteERicoveri.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "46240-8"
       },
       {
         "id": "Composition.section:visiteERicoveri.code.coding.system",
@@ -1175,20 +1175,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:visiteERicoveri.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "46240-8"
+      },
+      {
         "id": "Composition.section:visiteERicoveri.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Storia di ospedalizzazioni e Storia di visite ambulatoriali"
-      },
-      {
-        "id": "Composition.section:visiteERicoveri.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Visite e Ricoveri.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:visiteERicoveri.text",
@@ -1220,19 +1220,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:statoFunzionaleDelPaziente.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Stato funzionale del Paziente.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:statoFunzionaleDelPaziente.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:statoFunzionaleDelPaziente.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "47420-5"
       },
       {
         "id": "Composition.section:statoFunzionaleDelPaziente.code.coding.system",
@@ -1251,20 +1251,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:statoFunzionaleDelPaziente.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "47420-5"
+      },
+      {
         "id": "Composition.section:statoFunzionaleDelPaziente.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Nota di valutazione dello stato funzionale"
-      },
-      {
-        "id": "Composition.section:statoFunzionaleDelPaziente.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Stato funzionale del Paziente.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:statoFunzionaleDelPaziente.text",
@@ -1296,19 +1296,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:indaginiDiagnosticheEsamiLaboratorio.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Indagini diagnostiche e esami di laboratorio.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:indaginiDiagnosticheEsamiLaboratorio.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:indaginiDiagnosticheEsamiLaboratorio.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "30954-2"
       },
       {
         "id": "Composition.section:indaginiDiagnosticheEsamiLaboratorio.code.coding.system",
@@ -1327,20 +1327,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:indaginiDiagnosticheEsamiLaboratorio.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "30954-2"
+      },
+      {
         "id": "Composition.section:indaginiDiagnosticheEsamiLaboratorio.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Test diagnostici rilevanti o dati di laboratorio"
-      },
-      {
-        "id": "Composition.section:indaginiDiagnosticheEsamiLaboratorio.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Indagini diagnostiche e esami di laboratorio.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:indaginiDiagnosticheEsamiLaboratorio.text",
@@ -1372,19 +1372,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:assensoDissensoDonazioneOrgani.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Assenso/Dissenso donazione organi.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:assensoDissensoDonazioneOrgani.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:assensoDissensoDonazioneOrgani.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "42348-3"
       },
       {
         "id": "Composition.section:assensoDissensoDonazioneOrgani.code.coding.system",
@@ -1403,20 +1403,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:assensoDissensoDonazioneOrgani.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "42348-3"
+      },
+      {
         "id": "Composition.section:assensoDissensoDonazioneOrgani.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Dichiarazioni anticipate di trattamento"
-      },
-      {
-        "id": "Composition.section:assensoDissensoDonazioneOrgani.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Assenso/Dissenso donazione organi.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:assensoDissensoDonazioneOrgani.text",
@@ -1448,19 +1448,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:esenzioni.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Esenzioni.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:esenzioni.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:esenzioni.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "57827-8"
       },
       {
         "id": "Composition.section:esenzioni.code.coding.system",
@@ -1479,20 +1479,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:esenzioni.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "57827-8"
+      },
+      {
         "id": "Composition.section:esenzioni.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Motivo di esenzione dal co-pagamento"
-      },
-      {
-        "id": "Composition.section:esenzioni.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Esenzioni.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:esenzioni.text",
@@ -1524,19 +1524,19 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:retiDiPatologia.title",
+        "path": "Composition.section.title",
+        "short": "Titolo della sezione",
+        "comment": "Valore previsto: Reti di Patologia.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Composition.section:retiDiPatologia.code",
         "path": "Composition.section.code",
         "short": "Codice che identifica il tipo di sezione",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Composition.section:retiDiPatologia.code.coding.code",
-        "path": "Composition.section.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "PSSIT99"
       },
       {
         "id": "Composition.section:retiDiPatologia.code.coding.system",
@@ -1555,20 +1555,20 @@
         "max": "1"
       },
       {
+        "id": "Composition.section:retiDiPatologia.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "PSSIT99"
+      },
+      {
         "id": "Composition.section:retiDiPatologia.code.coding.display",
         "path": "Composition.section.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
         "max": "1",
         "fixedString": "Reti di Patologia"
-      },
-      {
-        "id": "Composition.section:retiDiPatologia.title",
-        "path": "Composition.section.title",
-        "short": "Titolo della sezione",
-        "comment": "Valore previsto: Reti di Patologia.",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Composition.section:retiDiPatologia.text",

@@ -19,6 +19,30 @@
         "definition": "Documento FHIR che rappresenta il Certificato Vaccinale prodotto nell'ambito SISS Regione Lombardia."
       },
       {
+        "id": "Composition.extension:versionNumber",
+        "path": "Composition.extension",
+        "sliceName": "versionNumber",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber"
+            ]
+          }
+        ],
+        "definition": "Identificatore specifico della versione per la composizione, assegnato quando ciascuna versione viene creata o aggiornata."
+      },
+      {
+        "id": "Composition.status",
+        "path": "Composition.status",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final",
+        "definition": "Stato del documento."
+      },
+      {
         "id": "Composition.type",
         "path": "Composition.type",
         "short": "Identifica la tipologia di documento",
@@ -44,7 +68,12 @@
         "path": "Composition.type.coding.version",
         "min": 0,
         "max": "1",
-        "example": [{"label": "Esempio", "valueString": "LOINC 2.19"}],
+        "example": [
+          {
+            "label": "Esempio",
+            "valueString": "LOINC 2.19"
+          }
+        ],
         "comment": "La fonte riporta 'LOINC' come se fosse un valore fixed; corretto a solo esempio."
       },
       {
@@ -63,11 +92,35 @@
         "fixedString": "Immunization summary report"
       },
       {
-        "id": "Composition.title",
-        "path": "Composition.title",
+        "id": "Composition.subject",
+        "path": "Composition.subject",
         "min": 1,
         "max": "1",
-        "fixedString": "Certificato Vaccinale"
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ],
+        "definition": "Codifica i dati identificativi ed anagrafici del paziente (Assistito).",
+        "comment": "Cardinalità corretta a 1..1 rispetto alla fonte (0..1)."
+      },
+      {
+        "id": "Composition.encounter",
+        "path": "Composition.encounter",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLEncounterCore"
+            ]
+          }
+        ],
+        "definition": "Rappresenta tutti coloro (persone od organizzazioni) che sono coinvolti nell'atto descritto."
       },
       {
         "id": "Composition.date",
@@ -76,20 +129,6 @@
         "max": "1",
         "definition": "Giorno e ora della creazione dell'istanza del documento.",
         "comment": "La fonte riportava una seconda riga 'date' duplicata con la definizione di attester:legalAuthenticator.time ('quando è stato firmato'); rimossa come refuso, mantenuta solo la definizione di creazione documento."
-      },
-      {
-        "id": "Composition.subject",
-        "path": "Composition.subject",
-        "min": 1,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": ["https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"]
-          }
-        ],
-        "definition": "Codifica i dati identificativi ed anagrafici del paziente (Assistito).",
-        "comment": "Cardinalità corretta a 1..1 rispetto alla fonte (0..1)."
       },
       {
         "id": "Composition.author",
@@ -110,17 +149,11 @@
         "comment": "La fonte riportava 3 righe separate per author (PractitionerRoleCore con definizione duplicata da dataEnterer, Device, PractitionerCore); unificate in un solo elemento con targetProfile multipli, coerente con RLCompositionRefertoRadiologia."
       },
       {
-        "id": "Composition.custodian",
-        "path": "Composition.custodian",
-        "min": 0,
+        "id": "Composition.title",
+        "path": "Composition.title",
+        "min": 1,
         "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": ["https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"]
-          }
-        ],
-        "definition": "Organizzazione responsabile della conservazione dell'originale del documento, al momento della generazione."
+        "fixedString": "Certificato Vaccinale"
       },
       {
         "id": "Composition.attester",
@@ -129,7 +162,12 @@
         "max": "*",
         "definition": "Professionisti che attestano la validità del documento. Se la risorsa è creata a fine documentale, uno degli attester dovrebbe essere il firmatario (chi allega la firma digitale al documento).",
         "slicing": {
-          "discriminator": [{"type": "value", "path": "mode"}],
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "mode"
+            }
+          ],
           "rules": "open"
         }
       },
@@ -165,45 +203,27 @@
         "type": [
           {
             "code": "Reference",
-            "targetProfile": ["https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore"]
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore"
+            ]
           }
         ],
         "definition": "Riferimento al firmatario."
       },
       {
-        "id": "Composition.encounter",
-        "path": "Composition.encounter",
+        "id": "Composition.custodian",
+        "path": "Composition.custodian",
         "min": 0,
         "max": "1",
         "type": [
           {
             "code": "Reference",
-            "targetProfile": ["https://fhir.siss.regione.lombardia.it/StructureDefinition/RLEncounterCore"]
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
           }
         ],
-        "definition": "Rappresenta tutti coloro (persone od organizzazioni) che sono coinvolti nell'atto descritto."
-      },
-      {
-        "id": "Composition.extension:versionNumber",
-        "path": "Composition.extension",
-        "sliceName": "versionNumber",
-        "min": 0,
-        "max": "*",
-        "type": [
-          {
-            "code": "Extension",
-            "profile": ["http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber"]
-          }
-        ],
-        "definition": "Identificatore specifico della versione per la composizione, assegnato quando ciascuna versione viene creata o aggiornata."
-      },
-      {
-        "id": "Composition.status",
-        "path": "Composition.status",
-        "min": 1,
-        "max": "1",
-        "fixedCode": "final",
-        "definition": "Stato del documento."
+        "definition": "Organizzazione responsabile della conservazione dell'originale del documento, al momento della generazione."
       },
       {
         "id": "Composition.section",
@@ -211,6 +231,14 @@
         "min": 1,
         "max": "1",
         "comment": "Cardinalità corretta a 1..1 rispetto alla fonte (0..*): il documento veicola sempre e solo questa sezione."
+      },
+      {
+        "id": "Composition.section.title",
+        "path": "Composition.section.title",
+        "min": 1,
+        "max": "1",
+        "fixedString": "Certificato Vaccinale",
+        "comment": "La fonte riportava 'Fixed: Scheda della singola Vaccinazione' (copia-incolla dal documento Scheda Singola Vaccinazione); corretto a 'Certificato Vaccinale', coerente col valore letterale title=[\"Certificato Vaccinale\"] in tabella."
       },
       {
         "id": "Composition.section.code",
@@ -232,7 +260,12 @@
         "path": "Composition.section.code.coding.version",
         "min": 0,
         "max": "1",
-        "example": [{"label": "Esempio", "valueString": "LOINC 2.19"}],
+        "example": [
+          {
+            "label": "Esempio",
+            "valueString": "LOINC 2.19"
+          }
+        ],
         "comment": "La fonte riporta 'LOINC' come se fosse un valore fixed; corretto a solo esempio."
       },
       {
@@ -250,14 +283,6 @@
         "fixedString": "Storia delle immunizzazioni"
       },
       {
-        "id": "Composition.section.title",
-        "path": "Composition.section.title",
-        "min": 1,
-        "max": "1",
-        "fixedString": "Certificato Vaccinale",
-        "comment": "La fonte riportava 'Fixed: Scheda della singola Vaccinazione' (copia-incolla dal documento Scheda Singola Vaccinazione); corretto a 'Certificato Vaccinale', coerente col valore letterale title=[\"Certificato Vaccinale\"] in tabella."
-      },
-      {
         "id": "Composition.section.text",
         "path": "Composition.section.text",
         "min": 0,
@@ -270,7 +295,12 @@
         "min": 0,
         "max": "*",
         "slicing": {
-          "discriminator": [{"type": "profile", "path": "resolve()"}],
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
           "rules": "open"
         }
       },
@@ -283,7 +313,9 @@
         "type": [
           {
             "code": "Reference",
-            "targetProfile": ["https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImmunizationVaccinazione"]
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImmunizationVaccinazione"
+            ]
           }
         ],
         "definition": "Riferimento ai contenuti della sezione relativo ai Dati Vaccinazione."
@@ -297,7 +329,9 @@
         "type": [
           {
             "code": "Reference",
-            "targetProfile": ["https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImmunizationEsonero"]
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImmunizationEsonero"
+            ]
           }
         ],
         "definition": "Riferimento ai contenuti della sezione relativo ai Dati Esonero/omissione o differimento."

@@ -9,5 +9,29 @@ Questo scenario di trasformazione di servizi e tecnologie a disposizione dei pro
 
 Al fine di consentire un’adeguata ideazione, prototipazione e avvio di servizi innovativi abilitati dal Clinical Data Repository è necessario definire le esigenze informative di business a cui i servizi innovativi del CDR devono rispondere e identificare casi d’uso funzionali abilitati dall’adozione del CDR, anche attraverso la valorizzazione di eventuali esperienze già maturate in contesti sanitari. Coerentemente con le esigenze di Regione Lombardia, nell’individuazione dei casi d’uso prioritari viene effettuata una distinzione - a seconda del destinatario del servizio - in casi d’uso clinici (migliore gestione delle cure e migliore assistenza sanitaria ai pazienti in cura) e di governo (monitoraggio di dati aggregati ai fini di governo e programmazione). 
 
+
 ## IG CDR
-I profili definiti in questa guida implementativa (IG)..
+I profili definiti in questa guida implementativa (IG) rappresentano il modello dati adottato dalla soluzione CDR e pertanto potranno essere utilizzati nella forma e nelle modalità definite in questa guida e nello standard HL7 FHIR international.
+
+
+## Fonte del dato
+In una prima fase, i dati raccolti nel CDR sono esclusivamente i dati dei documenti prodotti a livello aziendale per assistiti in regione o fuori regione. 
+
+I documenti da cui sono estratti i dati sono:
+
+- Referto di Medicina di Laboratorio (tag: LAB),
+- Referto di Radiologia (tag: RAD),
+- Referto di Anatomia Patologica (tag: RAP),
+- Verbale di Pronto Soccorso (tag: VPS),
+- Lettera di dimissione Ospedaliera (tag: LDO),
+- Certificato Vaccinale (tag: VACC),
+- Piano Terapeutico Individuale (tag: PTI),
+- Piano Assistenziale Individuale (tag: PAI),
+- Profilo Sanitario Sintetico (tag: PSS),
+- Tessera Portatore di Impianti (tag: PTI),
+- Lettera di invito per screening o ad altri percorsi di prevenzione (tag: INVSCR),
+- Lettera di invito alla vaccinazione (tag: INVVACC).
+
+## Fruitori
+
+La fruizione dei dati conservati nei CDR è ad uso delle aziende che hanno prodotto il dato. 

@@ -1,31 +1,33 @@
 # {{page-title}}
 
-<div class="alert alert-warning">
-Questa pagina è da considerare IN LAVORAZIONE. 
+Questa Implementation Guide (IG) FHIR R4 descrive il modello dati del **Clinical Data Repository (CDR)** di Regione Lombardia, il repository regionale che raccoglie i dati sanitari provenienti dai documenti aziendali e li rende disponibili per la consultazione da parte delle aziende che li hanno prodotti.
 
-Il contenuto del sito rappresenterà a regime la Guida di Implementazione del progetto FHIR per Regione Lombardia. 
+I profili definiti in questa guida stabiliscono vincoli e regole comuni per la rappresentazione e lo scambio di questi dati, con l'obiettivo di favorire implementazioni coerenti tra i sistemi che interagiscono con il CDR.
 
-Attualmente viene descritta una panoramica del progetto \[si veda {{pagelink:Home/Contesto/Panoramica-di-progetto.page.md}}\], 
-ed è possibile consultare le risorse FHIR rilasciate e attualmente in uso.
-</div>
+## Informazioni sulla versione
 
-<div class="alert alert-danger">
-Questa guida di implementazione fa riferimento all'ambiente di <b>sviluppo</b>, di conseguenza le risorse potrebbero essere soggette a revisione e modifiche.
-</div>
+| | |
+|---|---|
+| **Versione** | 1.0.0 |
+| **Versione FHIR** | R4 (4.0.1) |
 
+### Dipendenze
 
-Questa Implementation Guide (IG) FHIR descrive i profili ..... I profili definiti in questa guida costituiscono una base comune per uniformare e facilitare lo scambio di dati sanitari tra le diverse realtà regionali, garantendo interoperabilità, conformità agli standard e coerenza nell'implementazione dei sistemi informativi sanitari.
-
+| Pacchetto | Versione |
+|---|---|
+| hl7.fhir.r4.core | 4.0.1 |
+| hl7.fhir.it.lab-report | 0.2.0 |
 
 ## Novità
 
-Nessun aggiornamento dall'ultima versione rilasciata.
+Questa è la prima versione pubblicata della guida.
 
 ## Come leggere questa guida
-Questa guida presenta diverse sezioni che sono elencate nella barra dei menù, presente nella parte alta di ciascuna pagina.
-- **Home**: la presente pagina, nonché la pagina iniziale della Implementation Guide.
-- **Contesto**: contiene diverse pagine relative al contesto del progetto e alle tematiche di applicazione.
-- **Profili ed Estensioni**: contiene la pagina della libreria di tutti i profili e quella di tutte le estensioni implementate.
-- **Terminologia**: raccoglie la libreria di tutti i value set, ovvero le codifiche utilizzate nei profili.
-- **Esempi**: contiene la pagina con la libreria completa degli esempi.
-  
+
+Le sezioni della guida sono raggiungibili dal menu in alto in ogni pagina:
+
+- **[Home](link)**: pagina iniziale della guida.
+- **[Contesto](link)**: contesto del progetto, scenari d'uso e attori coinvolti.
+- **[Profili ed Estensioni](link)**: elenco dei profili e delle estensioni definiti dalla guida.
+- **[Terminologia](link)**: ValueSet e CodeSystem usati nei profili.
+- **[Esempi](link)**: istanze di esempio conformi ai profili.

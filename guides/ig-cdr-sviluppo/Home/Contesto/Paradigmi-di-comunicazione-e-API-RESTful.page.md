@@ -1,537 +1,367 @@
 # Paradigmi di comunicazione e API RESTful
 
-[[_TOC_]]
 
-<!--
-  NOTA PER LA COMPILAZIONE
-  Fonte: Documento Integrazione Broker FSE 2.0, Sogei, v1.9 (25/08/2026).
-  I valori [DA DEFINIRE] vanno sostituiti prima della pubblicazione.
--->
+# 1. Introduzione
 
-# 1. Header e autenticazione
+Il CDR espone un **server FHIR R4** per la consultazione dei dati clinici. Tutte le ricerche avvengono sullo stesso endpoint, con chiamate HTTP GET nella forma:
 
-L'accesso ai servizi di consultazione avviene tramite **credenziale**, con una modalità diversa in base al fruitore del servizio:
+```
+GET <BASE>/<Risorsa>?<parametri di ricerca>
+```
 
-| Fruitore       | Tipo di credenziale | Descrizione                                   |
-| -------------- | ------------------- | --------------------------------------------- |
-| Assistito      | Credenziale SAML    | Gli endpoint con prefisso assistito- richiedono una credenziale SAML.        |
-| Professionista | ACTIVCRED           | Gli endpoint con prefisso professionista- richiedono una credenziale ACTIVCRED.       |
+```
+<BASE> = [api in corso di censimento]
+```
+
+Ogni ricerca restituisce un Bundle di tipo `searchset`.
+
+Il server non espone servizi diversi per i diversi casi d'uso. La sezione 5 descrive degli **scenari di consultazione**: combinazioni di parametri suggerite al client per i casi d'uso più comuni. I parametri e i valori riportati negli scenari sono esempi, non vincoli.
+
+L'elenco completo delle risorse e dei parametri di ricerca supportati è disponibile nel CapabilityStatement del server, all'indirizzo `<BASE>/metadata`.
+
+# 2. Autenticazione, fruitori e visibilità
+
+## 2.1 Credenziali e header
+
+L'accesso al server avviene tramite **credenziale**. Il tipo di credenziale identifica il fruitore e permette al server di applicare le policy di accesso descritte nei paragrafi 2.2 e 2.3.
+
+| Fruitore | Tipo di credenziale |
+| -------- | ------------------- |
+| Assistito | Credenziale SAML |
+| Operatore | ACTIVCRED |
 
 Le chiamate devono contenere i seguenti header:
 
-| Nome header   | Valore                | Descrizione                                                                   |
-| ------------- | --------------------- | ----------------------------------------------------------------------------- |
-| SAML/ACTIVCRED | `<credenziale>`       | Credenziale SAML (fruitore Assistito) o ACTIVCRED (fruitore Professionista)   |
-| Accept        | application/json      | Formato della risposta                                                        |
-
-# 2. Paradigma FHIR RESTful
-
-Il CDR espone un livello di consultazione basato su risorse FHIR.
-
-Le ricerche avvengono tramite chiamate HTTP GET con parametri di ricerca FHIR e restituiscono un Bundle di tipo `searchset`. Il recupero del documento da cui provengono i dati richiesti necessitano dei parametri `_revinclude=Composition:entry` e `_revinclude:iterate=DocumentReference:related`, così che il risultato includa anche la Composition e la DocumentReference che contengono i metadati e i dati del documento da cui proviene il dato.
-
-## 2.1 Endpoint FHIR
-
-```
-<BASE_PATH> = [api in corso di censimento]
-```
+| Nome header | Valore | Descrizione |
+| ----------- | ------ | ----------- |
+| SAML/ACTIVCRED | `<credenziale>` | Credenziale SAML (fruitore Assistito) o ACTIVCRED (fruitore Operatore) |
+| Accept | application/json | Formato della risposta |
 
 Esempio di chiamata:
 
 ```
-curl -X GET "<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Condition?patient.identifier=<CODICE_FISCALE>&code=2.16.840.1.113883.6.103|<CODICE>&_sort=-onset-date&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related" \
-  -H "[HEADER CREDENZIALE]: <credenziale SAML>" \
+curl -X GET "<BASE>/Condition?patient.identifier=<CODICE_FISCALE>&code=2.16.840.1.113883.6.103|<CODICE>&_sort=-onset-date&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related" \
+  -H "SAML/ACTIVCRED: <credenziale SAML>" \
   -H "Accept: application/json"
 ```
 
-L'elenco delle API di consultazione è il seguente.
-
-| Metodo | URL | Fruitore | Profilo RL |
-| ------ | --- | -------- | ---------- |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Condition` | Assistito | RLConditionCore<br>RLConditionCondizioniErogabilitaPti<br>RLConditionCriteriEsclusionePti<br>RLConditionPAI |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi/Condition` | Professionista | RLConditionCore<br>RLConditionCondizioniErogabilitaPti<br>RLConditionCriteriEsclusionePti<br>RLConditionPAI |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-ricovero-ps/Condition` | Professionista | RLConditionCore<br>RLConditionCondizioniErogabilitaPti<br>RLConditionCriteriEsclusionePti<br>RLConditionPAI |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Condition` | Professionista | RLConditionCore<br>RLConditionCondizioniErogabilitaPti<br>RLConditionCriteriEsclusionePti<br>RLConditionPAI |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/AllergyIntolerance` | Assistito | RLAllergyIntoleranceCore<br>RLAllergyIntolerancePAI |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/AllergyIntolerance` | Assistito | RLAllergyIntoleranceCore<br>RLAllergyIntolerancePAI |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/AllergyIntolerance` | Professionista | RLAllergyIntoleranceCore<br>RLAllergyIntolerancePAI |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/AllergyIntolerance` | Professionista | RLAllergyIntoleranceCore<br>RLAllergyIntolerancePAI |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/MedicationStatement` | Assistito | RLMedicationStatementTerapiaFarmacologica<br>RLMedicationStatementTerapiaInAttoRSA<br>RLMedicationStatementTerapiePSS<br>RLMedicationStatementAssenzaTerapiePSS<br>RLMedicationStatementTerapieFarmacologichePregresseRAP<br>RLMedicationStatementTerapiaOncologicaPregressaRAP |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/MedicationStatement` | Professionista | RLMedicationStatementTerapiaFarmacologica<br>RLMedicationStatementTerapiaInAttoRSA<br>RLMedicationStatementTerapiePSS<br>RLMedicationStatementAssenzaTerapiePSS<br>RLMedicationStatementTerapieFarmacologichePregresseRAP<br>RLMedicationStatementTerapiaOncologicaPregressaRAP |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/MedicationDispense` | Assistito | — |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/MedicationDispense` | Assistito | — |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/MedicationDispense` | Professionista | — |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/MedicationDispense` | Professionista | — |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/MedicationRequest` | Assistito | RLMedicationRequestPti<br>RLMedicationRequestDimissioneLdo<br>RLMedicationRequestRicoveroLdo<br>RLMedicationRequestTerapiaDimissioneVPS<br>RLMedicationRequestTerapiaFarmacoInPSVPS<br>RLMedicationRequestTerapiaConsigliataRSA<br>RLMedicationRequestProgrammazione_PAI<br>RLMedicationRequestPianoDiCuraPSS |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/MedicationRequest` | Professionista | RLMedicationRequestPti<br>RLMedicationRequestDimissioneLdo<br>RLMedicationRequestRicoveroLdo<br>RLMedicationRequestTerapiaDimissioneVPS<br>RLMedicationRequestTerapiaFarmacoInPSVPS<br>RLMedicationRequestTerapiaConsigliataRSA<br>RLMedicationRequestProgrammazione_PAI<br>RLMedicationRequestPianoDiCuraPSS |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/MedicationAdministration` | Assistito | RLMedicationAdministrationRicoveroLdo<br>RLMedicationAdministrationTerapiaInPSVPS<br>RLMedicationAdministrationPrestazioniRSA<br>RLMedicationAdministrationTerapiaConsigliataRSA |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/MedicationAdministration` | Professionista | RLMedicationAdministrationRicoveroLdo<br>RLMedicationAdministrationTerapiaInPSVPS<br>RLMedicationAdministrationPrestazioniRSA<br>RLMedicationAdministrationTerapiaConsigliataRSA |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Observation` | Assistito | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
-| GET | `<BASE_PATH>/v1/assistito-visualizzazione-andamento-dati-clinici/Observation` | Assistito | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
-| GET | `<BASE_PATH>/v1/professionista-visualizzazione-andamento-dati-clinici/Observation` | Professionista | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Observation` | Professionista | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/Observation` | Assistito | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/Observation` | Professionista | RLObservationDecorsoClinico<br>RLObservationQuesitoDiagnostico<br>RLObservationComplicanzeRad<br>RLObservationPrecedentiEsamiEseguitiRad<br>RLObservationEsameEseguitoRad<br>RLObservationPesoPti<br>RLObservationDurataMalattiaPti<br>RLObservationComplicanzeLdo<br>RLObservationConsulenzaLdo<br>RLObservationDecorsoClinicoLdo<br>RLObservationDiagnosiDimissioneLdo<br>RLObservationEsamiEseguitiRicoveroLdo<br>RLObservationMotivoRicoveroLdo<br>RLObservationProcedureRicoveroLdo<br>RLObservationAccertamentiVPS<br>RLObservationComplicanzeVPS<br>RLObservationDimissioneDataDecessoVPS<br>RLObservationDimissioneAppropriatezzaVPS<br>RLObservationMotivoVisitaProblemaAccessoVPS<br>RLObservationDimissionePrognosiVPS<br>RLObservationMotivoVisitaRagioneVisitaVPS<br>RLObservationRichiestaAutopsiaVPS<br>RLObservationTriageValutazioneAcutezzaVPS<br>RLObservationReazioniAvverseVACC<br>RLObservationCondizioniSanitarieRischioVACC<br>RLObservationCategorieRischioVACC<br>RLObservationQuesitoDiagnosticoRSA<br>RLObservationStoriaClinicaRSA<br>RLObservationPrecedentiEsamiEseguitiRSA<br>RLObservationDiagnosiRSA<br>RLObservationAccertamentiConsigliatiRSA<br>RLObservationPrestazioniRSA<br>RLObservationAnamnesiFumoPAI<br>RLObservationAnamnesiAlcoolPAI<br>RLObservationAnamnesiSedentarietaPAI<br>RLObservationPICCaratterizzazioniClinichePAI<br>RLObservationProgrammazioneValutazionePAI<br>RLObservationRaccomandazioniClinichePAI<br>RLObservationReazioniAvversePSS<br>RLObservationAssenzaAnamnesiFamiliarePSS<br>RLObservationStileDiVitaPSS<br>RLObservationGravidanzePartoPSS<br>RLObservationStatoFunzionalePSS<br>RLObservationCapacitaMotoriaPSS<br>RLObservationRegimeAssistenzaPSS<br>RLObservationAltreInformazioniPSS<br>RLObservationEsamiLaboratorioPSS<br>RLObservationDonazioneOrganiPSS<br>RLObservationQuesitoDiagnosticoRAP<br>RLObservationProceduraRAP<br>RLObservationOsservazioneRAP<br>RLObservationAPRAP<br>RLObservationStatoMargineRAP<br>RLObservationDiagnosiAPRAP<br>RLObservationClassificazioneTumoreRAP<br>RLObservationFormulaTumoreRAP |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Procedure` | Assistito | RLProcedureLdo<br>RLProcedurePAI<br>RLProcedureProtesiImpiantiAusiliPSS<br>RLProcedureTrattamentiPSS<br>RLProcedureTrattamentiPregressiRAP<br>RLProcedureProceduraCampioneRAP |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Procedure` | Professionista | RLProcedureLdo<br>RLProcedurePAI<br>RLProcedureProtesiImpiantiAusiliPSS<br>RLProcedureTrattamentiPSS<br>RLProcedureTrattamentiPregressiRAP<br>RLProcedureProceduraCampioneRAP |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/DiagnosticReport` | Assistito | RLDiagnosticReportEsamiLaboratorioPSS |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/DiagnosticReport` | Professionista | RLDiagnosticReportEsamiLaboratorioPSS |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-clinici/Immunization` | Assistito | RLImmunizationEsoneroVACC<br>RLImmunizationVACC<br>RLImmunizationVaccinazioniPSS |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-vaccinazioni/Immunization` | Professionista | RLImmunizationEsoneroVACC<br>RLImmunizationVACC<br>RLImmunizationVaccinazioniPSS |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/Immunization` | Assistito | RLImmunizationEsoneroVACC<br>RLImmunizationVACC<br>RLImmunizationVaccinazioniPSS |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/Immunization` | Professionista | RLImmunizationEsoneroVACC<br>RLImmunizationVACC<br>RLImmunizationVaccinazioniPSS |
-| GET | `<BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Immunization` | Professionista | RLImmunizationEsoneroVACC<br>RLImmunizationVACC<br>RLImmunizationVaccinazioniPSS |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-vaccinazioni/ImmunizationRecommendation` | Professionista | — |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi/Encounter` | Assistito | RLEncounterCore<br>RLEncounterPAI |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi/Encounter` | Professionista | RLEncounterCore<br>RLEncounterPAI |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-ricovero-ps/Encounter` | Professionista | RLEncounterCore<br>RLEncounterPAI |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-prestazioni/Encounter` | Professionista | RLEncounterCore<br>RLEncounterPAI |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/ImagingStudy` | Assistito | RLImagingStudyRAD<br>RLImagingStudyRAP |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/ImagingStudy` | Professionista | RLImagingStudyRAD<br>RLImagingStudyRAP |
-| GET | `<BASE_PATH>/v1/professionista-consultazione-dati-ricovero-ps/Location` | Professionista | RLLocationCore |
-| GET | `<BASE_PATH>/v1/assistito-consultazione-dati-accesso/AuditEvent` | Assistito | — |
-
-I seguenti profili non hanno un endpoint di consultazione dedicato nell'elenco precedente. Le risorse `Composition` sono restituite insieme ai dati richiesti tramite il parametro `_revinclude=Composition:entry`.
-
-| Risorsa | Profilo RL |
-| ------- | ---------- |
-| CarePlan | RLCarePlanPti<br>RLCarePlanPianoCuraDimissioneVPS<br>RLCarePlanPAI<br>RLCarePlanPianoDiCuraPSS |
-| ChargeItem | RLChargeItemPAI |
-| CommunicationRequest | RLCommunicationRequestProgrammazionePAI |
-| Composition | RLCompositionRAD<br>RLCompositionPti<br>RLCompositionLdo<br>RLCompositionVPS<br>RLCompositionCertificatoVACC<br>RLCompositionSchedaVACC<br>RLCompositionTPI<br>RLCompositionRSA<br>RLCompositionPAI<br>RLCompositionPSS<br>RLCompositionRAP |
-| Coverage | RLCoverageEsenzioniPSS |
-| Device | RLDeviceTPI |
-| DeviceRequest | RLDeviceRequestProgrammazionePAI |
-| DeviceUseStatement | RLDeviceUseStatementTPI |
-| FamilyMemberHistory | RLFamilyMemberHistoryCore |
-| Goal | RLGoalPAI |
-| Media | RLMediaRAP |
-| Medication | RLMedicationPti<br>RLMedicationTerapiaConsigliataRSA<br>RLMedicationProgrammazionePAI<br>RLMedicationTerapieFarmacologichePregresseRAP |
-| Organization | RLOrganizationErogatorePAI |
-| OrganizationAffiliation | RLOrganizationAffiliationRetiPatologiaPAI |
-| ServiceRequest | RLServiceRequestCore<br>RLServiceRequestProgrammazionePAI |
-| Specimen | RLSpecimenRAP |
-
-# 3. Dettaglio dei servizi di consultazione
-
-Convenzioni valide per tutte le tabelle:
-
-- `patient.identifier` contiene il codice fiscale dell'assistito;
-- i parametri di tipo codice si valorizzano nel formato `[OID]|[codice]`;
-- `_count` accetta al massimo 10 risultati per pagina, salvo diversa indicazione;
-- "Includi Composition / DocumentReference" indica i parametri `_revinclude=Composition:entry` e `_revinclude:iterate=DocumentReference:related`, obbligatori dove indicato.
-
-## 3.1 Condition
-
-### Dati clinici (Assistito)
-
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-clinici/Condition` — è obbligatorio valorizzare almeno uno tra `onset-date` e `_count`.
-
-| Parametro             | Obbl. | Tipo            | Valori ammessi                          | Descrizione                         |
-| --------------------- | ----- | --------------- | --------------------------------------- | ----------------------------------- |
-| patient.identifier    | Sì    | String          | Dinamico                                | Codice fiscale del paziente         |
-| code                  | Sì    | String          | `2.16.840.1.113883.6.103\|[Code]`       | Codice ICD-9-CM                     |
-| _sort                 | Sì    | String          | onset-date, -onset-date                 | Ordinamento                         |
-| _revinclude           | Sì    | String          | Composition:entry                       | Includi Composition                 |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related               | Includi DocumentReference           |
-| onset-date            | No    | array of String | Dinamico                                | Data di insorgenza (YYYY-MM-DD)     |
-| _count                | No    | integer         | max 10                                  | Risultati per pagina                |
-
-### Sintesi eventi (Professionista)
-
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi/Condition`
-
-| Parametro             | Obbl. | Tipo            | Valori ammessi                                                                                                     | Descrizione                     |
-| --------------------- | ----- | --------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
-| patient.identifier    | Sì    | String          | Dinamico                                                                                                           | Codice fiscale del paziente     |
-| _include              | Sì    | String          | Condition:encounter                                                                                                | Includi Encounter               |
-| _include:iterate      | Sì    | array of String | Encounter:location, Location:organization, Encounter:participant, PractitionerRole:practitioner, Organization:partof | Inclusioni iterative          |
-| _sort                 | Sì    | String          | onset-date, -onset-date                                                                                            | Ordinamento                     |
-| _revinclude           | Sì    | String          | Composition:entry                                                                                                  | Includi Composition             |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related                                                                                          | Includi DocumentReference       |
-| onset-date            | No    | array of String | Dinamico                                                                                                           | Data di insorgenza (YYYY-MM-DD) |
-| _count                | No    | integer         | max 10                                                                                                             | Risultati per pagina            |
+## 2.2 Visibilità per l'assistito
+
+L'assistito, autenticato con credenziale SAML, può consultare tutti i propri dati. Fanno eccezione, i dati provenienti da documenti che sono stati pubblicati come "Oscurati" al cittadino (P97).
 
-### Ricovero/PS (Professionista)
+## 2.3 Visibilità per l'operatore
 
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-ricovero-ps/Condition`
+L'operatore, autenticato con credenziale ACTIVCRED, può consultare i dati per finalità di cura in base al proprio ruolo.
 
-| Parametro             | Obbl. | Tipo            | Valori ammessi            | Descrizione                   |
-| --------------------- | ----- | --------------- | ------------------------- | ----------------------------- |
-| patient.identifier    | Sì    | String          | Dinamico                  | Codice fiscale del paziente   |
-| encounter.class       | Sì    | array of String | EMER, IMP                 | Classe dell'Encounter         |
-| _revinclude           | Sì    | String          | Composition:entry         | Includi Composition           |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related | Includi DocumentReference     |
-| _count                | No    | integer         | Dinamico                  | Risultati per pagina          |
+Ogni ricerca restituisce esclusivamente i dati che provengono da documenti che il ruolo dell'operatore è abilitato a consultare. Il documento di provenienza di ciascun dato è individuato dalla Composition e dalla DocumentReference collegate (vedi paragrafo 3.3).
 
-### Parametri clinici rilevanti (Professionista)
+La tabella seguente riporta la visibilità di ciascun tipo di documento per ruolo. La colonna "Sigla" collega il tipo di documento ai profili della matrice del paragrafo 4.1.
 
-`GET <BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Condition` — restituisce l'ultimo dato disponibile (tipicamente `_sort=-onset-date&_count=1`).
+| Tipo documento | Sigla | Codice tipo documento | 6 - MMG/PLS | 14 - Medico RSA | 13 - Medico | 15 - Infermiere | 33 - Ostetrica | 1 - Farmacista |
+| -------------- | ----- | --------------------- | ----------- | --------------- | ----------- | --------------- | -------------- | -------------- |
+| Referto di laboratorio | LAB | 11502-2 | SI | SI | SI | SI | SI | NO |
+| Referto di radiologia | RAD | 68604-8 | SI | SI | SI | SI | SI | NO |
+| Referto di specialistica ambulatoriale | RSA | 11488-4 | SI | SI | SI | SI | SI | NO |
+| Referto di anatomia patologica | RAP | 11526-1 | SI | SI | SI | NO | NO | NO |
+| Verbale di pronto soccorso | VPS | 59258-4 | SI | SI | SI | SI | SI | NO |
+| Lettera di dimissione | LDO | 34105-7 | SI | SI | SI | SI | SI | NO |
+| Profilo sanitario sintetico | PSS | 60591-5 | SI | SI | SI | SI | SI | NO |
+| Scheda singola vaccinazione | VACC | 87273-9 | SI | SI | SI | SI | SI | NO |
+| Certificato vaccinale | VACC | 82593-5 | SI | SI | SI | SI | SI | NO |
+| Tessera portatore di impianto | TPI | 101881-1 | SI | SI | SI | NO | NO | NO |
+| Piano terapeutico | PTI | 77604-7 | SI | SI | SI | NO | NO | SI |
+| Piano assistenziale individuale | PAI | 31 | SI | SI | SI | NO | NO | NO |
 
-| Parametro             | Obbl. | Tipo            | Valori ammessi                    | Descrizione                           |
-| --------------------- | ----- | --------------- | --------------------------------- | ------------------------------------- |
-| code                  | Sì    | String          | `2.16.840.1.113883.6.103\|[Code]` | Codice ICD-9-CM                       |
-| patient.identifier    | Sì    | String          | Dinamico                          | Codice fiscale del paziente           |
-| _sort                 | Sì    | String          | onset-date, -onset-date           | Ordinamento                           |
-| _count                | Sì    | integer         | max 10                            | Risultati per pagina                  |
-| _revinclude           | Sì    | String          | Composition:entry                 | Includi Composition                   |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related         | Includi DocumentReference             |
-| onset-date            | No    | array of String | Dinamico                          | Data di insorgenza (max 5 anni)       |
-
-## 3.2 AllergyIntolerance
+I codici sono LOINC (`http://loinc.org`), tranne il codice del Piano assistenziale individuale, che appartiene al system `urn:oid:2.16.840.1.113883.2.9.2.30.3.1.6.10`.
 
-System ammessi per `code`: `2.16.840.1.113883.6.73` (WHO ATC), `2.16.840.1.113883.2.9.6.1.5` (AIC), `2.16.840.1.113883.11.22.9` (IPSNoAllergiesInfo).
+# 3. Convenzioni comuni
 
-### Dati clinici (Assistito)
+## 3.1 Identificazione dell'assistito
 
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-clinici/AllergyIntolerance`
+Il parametro `patient.identifier` contiene il codice fiscale dell'assistito.
 
-| Parametro             | Obbl. | Tipo            | Valori ammessi            | Descrizione                         |
-| --------------------- | ----- | --------------- | ------------------------- | ----------------------------------- |
-| code                  | Sì    | String          | `[SYSTEM]\|[CODE]`        | Codice allergia/intolleranza        |
-| patient.identifier    | Sì    | String          | Dinamico                  | Codice fiscale del paziente         |
-| _sort                 | Sì    | String          | date, -date               | Ordinamento                         |
-| date                  | Sì    | array of String | Dinamico                  | Data (YYYY-MM-DD, max 5 anni)       |
-| _revinclude           | Sì    | String          | Composition:entry         | Includi Composition                 |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related | Includi DocumentReference           |
-| _count                | No    | integer         | max 10                    | Risultati per pagina                |
+## 3.2 Parametri di tipo codice e data
 
-### Dossier farmaceutico (Assistito e Professionista)
-
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/AllergyIntolerance`
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/AllergyIntolerance`
+- I parametri di tipo codice si valorizzano nel formato `[system]|[codice]`, dove il system è un OID (per esempio `2.16.840.1.113883.6.103|<CODICE>` per ICD-9-CM).
+- Le date si valorizzano nel formato `YYYY-MM-DD`. Gli intervalli si esprimono ripetendo il parametro con i prefissi `ge` e `le`, per esempio `date=ge2025-01-01&date=le2025-12-31`.
 
-| Parametro             | Obbl. | Tipo    | Valori ammessi            | Descrizione                 |
-| --------------------- | ----- | ------- | ------------------------- | --------------------------- |
-| patient.identifier    | Sì    | String  | Dinamico                  | Codice fiscale del paziente |
-| _revinclude           | Sì    | String  | Composition:entry         | Includi Composition         |
-| _revinclude:iterate   | Sì    | String  | DocumentReference:related | Includi DocumentReference   |
-| _count                | No    | integer | max 10                    | Risultati per pagina        |
+## 3.3 Documento di provenienza del dato
 
-### Parametri clinici rilevanti (Professionista)
+Per recuperare insieme al dato anche il documento da cui proviene, si usano i parametri:
 
-`GET <BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/AllergyIntolerance`
+```
+_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
 
-| Parametro             | Obbl. | Tipo    | Valori ammessi            | Descrizione                  |
-| --------------------- | ----- | ------- | ------------------------- | ---------------------------- |
-| code                  | Sì    | String  | `[SYSTEM]\|[CODE]`        | Codice allergia/intolleranza |
-| patient.identifier    | Sì    | String  | Dinamico                  | Codice fiscale del paziente  |
-| _sort                 | Sì    | String  | date, -date               | Ordinamento                  |
-| _count                | Sì    | integer | max 10                    | Risultati per pagina         |
-| _revinclude           | Sì    | String  | Composition:entry         | Includi Composition          |
-| _revinclude:iterate   | Sì    | String  | DocumentReference:related | Includi DocumentReference    |
-| date                  | No    | String  | Dinamico                  | Data (max 5 anni)            |
+In questo modo il Bundle di risposta contiene anche la Composition e la DocumentReference, che riportano i metadati e i dati del documento di provenienza.
 
-## 3.3 MedicationStatement
+## 3.4 Ordinamento e paginazione
 
-System ammessi per `code`: `2.16.840.1.113883.6.73` (ATC), `2.16.840.1.113883.2.9.6.1.5` (AIC), `2.16.840.1.113883.2.9.6.1.51` (GE).
+- `_sort` ordina i risultati per data. Il prefisso `-` indica l'ordine decrescente, per esempio `_sort=-date`.
+- `_count` indica il numero di risultati per pagina. Negli esempi è valorizzato a `10`.
+- Per ottenere solo il dato più recente si usano `_sort` decrescente e `_count=1`.
 
-### Dati clinici (Assistito)
+# 4. Risorse e profili
 
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-clinici/MedicationStatement` — è obbligatorio valorizzare almeno uno tra `effective` e `_count`.
+## 4.1 Profili RL per risorsa
 
-| Parametro             | Obbl. | Tipo    | Valori ammessi            | Descrizione                       |
-| --------------------- | ----- | ------- | ------------------------- | --------------------------------- |
-| code                  | Sì    | String  | `[SYSTEM]\|[CODE]`        | Codice del farmaco                |
-| patient.identifier    | Sì    | String  | Dinamico                  | Codice fiscale del paziente       |
-| _sort                 | Sì    | String  | effective, -effective     | Ordinamento                       |
-| _revinclude           | Sì    | String  | Composition:entry         | Includi Composition               |
-| _revinclude:iterate   | Sì    | String  | DocumentReference:related | Includi DocumentReference         |
-| effective             | No    | String  | Dinamico                  | Data di efficacia (YYYY-MM-DD)    |
-| _count                | No    | integer | max 10                    | Risultati per pagina              |
+La matrice seguente indica, per ogni risorsa, per quali tipi di documento esiste almeno un profilo RL. Le sigle corrispondono a quelle della tabella del paragrafo 2.3. L'elenco completo dei profili è nella {{pagelink:Home/Profili-ed-Estensioni/Libreria-Profili.page.md, text:Libreria profili}}.
 
-### Parametri clinici rilevanti (Professionista)
+La colonna "Scenari" indica se la risorsa è interrogata direttamente in almeno uno degli scenari della sezione 5.
 
-`GET <BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/MedicationStatement` — stessi parametri della variante Assistito, con `_count` obbligatorio ed `effective` limitato a 5 anni.
+| Risorsa | Core | RAD | RSA | RAP | VPS | LDO | PSS | VACC | TPI | PTI | PAI | Scenari |
+| ------- | :--: | :-: | :-: | :-: | :-: | :-: | :-: | :--: | :-: | :-: | :-: | :-----: |
+| AllergyIntolerance | ✓ | | | | | | | | | | ✓ | Sì |
+| AuditEvent | | | | | | | | | | | | Sì |
+| CarePlan | | | | | ✓ | | ✓ | | | ✓ | ✓ | No |
+| ChargeItem | | | | | | | | | | | ✓ | No |
+| CommunicationRequest | | | | | | | | | | | ✓ | No |
+| Composition | | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | No |
+| Condition | ✓ | | | | | | | | | ✓ | ✓ | Sì |
+| Coverage | | | | | | | ✓ | | | | | No |
+| Device | | | | | | | | | ✓ | | | No |
+| DeviceRequest | | | | | | | | | | | ✓ | No |
+| DeviceUseStatement | | | | | | | | | ✓ | | | No |
+| DiagnosticReport | | | | | | | ✓ | | | | | Sì |
+| Encounter | ✓ | | | | | | | | | | ✓ | Sì |
+| FamilyMemberHistory | ✓ | | | | | | | | | | | No |
+| Goal | | | | | | | | | | | ✓ | No |
+| ImagingStudy | | ✓ | | ✓ | | | | | | | | Sì |
+| Immunization | | | | | | | ✓ | ✓ | | | | Sì |
+| ImmunizationRecommendation | | | | | | | | | | | | Sì |
+| Location | ✓ | | | | | | | | | | | Sì |
+| Media | | | | ✓ | | | | | | | | No |
+| Medication | | | ✓ | ✓ | | | | | | ✓ | ✓ | No |
+| MedicationAdministration | | | ✓ | | ✓ | ✓ | | | | | | Sì |
+| MedicationDispense | | | | | | | | | | | | Sì |
+| MedicationRequest | | | ✓ | | ✓ | ✓ | ✓ | | | ✓ | ✓ | Sì |
+| MedicationStatement | | ✓ | ✓ | ✓ | | | ✓ | | | | | Sì |
+| Observation | | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ | ✓ | Sì |
+| Organization | | | | | | | | | | | ✓ | No |
+| OrganizationAffiliation | | | | | | | | | | | ✓ | No |
+| Procedure | | | | ✓ | | ✓ | ✓ | | | | ✓ | Sì |
+| ServiceRequest | ✓ | | | | | | | | | | ✓ | No |
+| Specimen | | | | ✓ | | | | | | | | No |
 
-## 3.4 MedicationDispense
-
-### Dati clinici (Assistito)
-
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-clinici/MedicationDispense` — è obbligatorio valorizzare almeno uno tra `whenhandedover` e `_count`.
-
-| Parametro             | Obbl. | Tipo    | Valori ammessi                        | Descrizione                    |
-| --------------------- | ----- | ------- | ------------------------------------- | ------------------------------ |
-| code                  | Sì    | String  | `2.16.840.1.113883.2.9.6.1.5\|[Code]` | Codice AIC                     |
-| patient.identifier    | Sì    | String  | Dinamico                              | Codice fiscale del paziente    |
-| _sort                 | Sì    | String  | whenhandedover, -whenhandedover       | Ordinamento                    |
-| _revinclude           | Sì    | String  | Composition:entry                     | Includi Composition            |
-| _revinclude:iterate   | Sì    | String  | DocumentReference:related             | Includi DocumentReference      |
-| whenhandedover        | No    | String  | Dinamico                              | Data di consegna (YYYY-MM-DD)  |
-| _count                | No    | integer | max 10                                | Risultati per pagina           |
+Le risorse `AuditEvent`, `ImmunizationRecommendation` e `MedicationDispense` non hanno profili RL.
 
-### Dossier farmaceutico (Assistito e Professionista)
+Le risorse `Composition` sono restituite insieme ai dati tramite il parametro `_revinclude=Composition:entry` (vedi paragrafo 3.3).
 
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/MedicationDispense`
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/MedicationDispense`
+# 5. Scenari di consultazione
 
-È obbligatorio valorizzare almeno uno tra `whenhandedover` e `_count`.
+Gli scenari seguenti sono esempi di ricerca per i casi d'uso più comuni. I parametri e i valori riportati possono essere adattati dal client. La visibilità dei dati restituiti dipende sempre dal fruitore e, per l'operatore, dal ruolo (sezione 2).
 
-| Parametro             | Obbl. | Tipo            | Valori ammessi                                                 | Descrizione                                  |
-| --------------------- | ----- | --------------- | -------------------------------------------------------------- | -------------------------------------------- |
-| patient.identifier    | Sì    | String          | Dinamico                                                       | Codice fiscale del paziente                  |
-| _sort                 | Sì    | String          | whenhandedover, -whenhandedover                                | Ordinamento                                  |
-| _include              | Sì    | array of String | MedicationDispense:medication, MedicationDispense:prescription | Includi risorse correlate                    |
-| _revinclude           | Sì    | String          | Composition:entry                                              | Includi Composition                          |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related                                      | Includi DocumentReference                    |
-| whenhandedover        | No    | array of String | Dinamico                                                       | Intervallo (geYYYY-MM-DD / leYYYY-MM-DD)     |
-| _count                | No    | integer         | max 10                                                         | Risultati per pagina                         |
+| Scenario | Assistito | Operatore | Risorse |
+| -------- | :-------: | :-------: | ------- |
+| [5.1 Dati clinici](#51-dati-clinici) | ✓ | | Condition, AllergyIntolerance, MedicationStatement, MedicationDispense, Observation, Procedure, DiagnosticReport, Immunization |
+| [5.2 Andamento dati clinici](#52-andamento-dati-clinici) | ✓ | ✓ | Observation |
+| [5.3 Sintesi eventi](#53-sintesi-eventi) | ✓ | ✓ | Encounter, Condition |
+| [5.4 Dettaglio sintesi eventi](#54-dettaglio-sintesi-eventi) | ✓ | ✓ | Observation, Immunization, ImagingStudy |
+| [5.5 Dossier farmaceutico](#55-dossier-farmaceutico) | ✓ | ✓ | AllergyIntolerance, MedicationDispense, MedicationRequest, MedicationAdministration |
+| [5.6 Accesso ai dati](#56-accesso-ai-dati) | ✓ | | AuditEvent |
+| [5.7 Vaccinazioni](#57-vaccinazioni) | | ✓ | Immunization, ImmunizationRecommendation |
+| [5.8 Ricovero e pronto soccorso](#58-ricovero-e-pronto-soccorso) | | ✓ | Encounter, Condition, Location |
+| [5.9 Prestazioni](#59-prestazioni) | | ✓ | Encounter |
+| [5.10 Parametri clinici rilevanti](#510-parametri-clinici-rilevanti) | | ✓ | Condition, AllergyIntolerance, MedicationStatement, MedicationDispense, Observation, Procedure, DiagnosticReport, Immunization |
 
-### Parametri clinici rilevanti (Professionista)
-
-`GET <BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/MedicationDispense` — stessi parametri della variante Dati clinici (Assistito), con `_count` obbligatorio e `whenhandedover` limitato a 5 anni.
-
-## 3.5 MedicationRequest
-
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/MedicationRequest`
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/MedicationRequest`
-
-È obbligatorio valorizzare almeno uno tra `authoredon` e `_count`.
+## 5.1 Dati clinici
 
-| Parametro             | Obbl. | Tipo            | Valori ammessi                                                                        | Descrizione                                 |
-| --------------------- | ----- | --------------- | ------------------------------------------------------------------------------------- | ------------------------------------------- |
-| patient.identifier    | Sì    | String          | Dinamico                                                                              | Codice fiscale del paziente                 |
-| _sort                 | Sì    | String          | authoredon, -authoredon                                                               | Ordinamento                                 |
-| _include              | Sì    | array of String | MedicationRequest:medication, MedicationRequest:requester, MedicationRequest:encounter | Includi risorse correlate                   |
-| _include:iterate      | Sì    | array of String | Encounter:location, Location:organization                                             | Inclusioni iterative                        |
-| _revinclude           | Sì    | String          | Composition:entry                                                                     | Includi Composition                         |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related                                                             | Includi DocumentReference                   |
-| authoredon            | No    | array of String | Dinamico                                                                              | Intervallo (geYYYY-MM-DD / leYYYY-MM-DD)    |
-| _count                | No    | integer         | max 10                                                                                | Risultati per pagina                        |
-
-## 3.6 MedicationAdministration
+Consultazione dei dati clinici dell'assistito per codice, con ordinamento per data.
 
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-dossier-farmaceutico/MedicationAdministration`
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-dossier-farmaceutico/MedicationAdministration`
+**Condition**: codice ICD-9-CM.
 
-È obbligatorio valorizzare almeno uno tra `effective-time` e `_count`.
+```
+GET <BASE>/Condition?patient.identifier=<CODICE_FISCALE>&code=2.16.840.1.113883.6.103|<CODICE>&_sort=-onset-date&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
 
-| Parametro             | Obbl. | Tipo            | Valori ammessi                                                                                          | Descrizione                                           |
-| --------------------- | ----- | --------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| patient.identifier    | Sì    | String          | Dinamico                                                                                                | Codice fiscale del paziente                           |
-| _sort                 | Sì    | String          | effective-time, -effective-time                                                                         | Ordinamento                                           |
-| _include              | Sì    | array of String | MedicationAdministration:medication, MedicationAdministration:context, MedicationAdministration:request | Includi risorse correlate                             |
-| _revinclude           | Sì    | String          | Composition:entry                                                                                       | Includi Composition                                   |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related                                                                               | Includi DocumentReference                             |
-| effective-time        | No    | array of String | Dinamico                                                                                                | Intervallo (geYYYY-MM-DD / leYYYY-MM-DD, max 5 anni)  |
-| _count                | No    | integer         | max 10                                                                                                  | Risultati per pagina                                  |
-
-## 3.7 Observation
-
-System ammessi per `code`: `2.16.840.1.113883.6.1` o `http://loinc.org` (LOINC), `2.16.840.1.113883.6.103` (ICD-9-CM). Per i Parametri clinici rilevanti è ammesso anche `2.16.840.1.113883.2.9.2.30.4.1` (Nomenclatore tariffario Min./Reg.).
-
-### Dati clinici (Assistito)
-
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-clinici/Observation` — è obbligatorio valorizzare almeno uno tra `date` e `_count`.
-
-| Parametro             | Obbl. | Tipo            | Valori ammessi            | Descrizione                    |
-| --------------------- | ----- | --------------- | ------------------------- | ------------------------------ |
-| code                  | Sì    | String          | `[SYSTEM]\|[CODE]`        | Codice dell'osservazione       |
-| patient.identifier    | Sì    | String          | Dinamico                  | Codice fiscale del paziente    |
-| _sort                 | Sì    | String          | date, -date               | Ordinamento                    |
-| _revinclude           | Sì    | String          | Composition:entry         | Includi Composition            |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related | Includi DocumentReference      |
-| date                  | No    | array of String | Dinamico                  | Data (YYYY-MM-DD, max 5 anni)  |
-| _count                | No    | integer         | max 10                    | Risultati per pagina           |
+**AllergyIntolerance**: codice WHO ATC (`2.16.840.1.113883.6.73`), AIC (`2.16.840.1.113883.2.9.6.1.5`) o IPSNoAllergiesInfo (`2.16.840.1.113883.11.22.9`).
 
-### Andamento dati clinici (Assistito e Professionista)
+```
+GET <BASE>/AllergyIntolerance?patient.identifier=<CODICE_FISCALE>&code=<SYSTEM>|<CODICE>&date=ge<YYYY-MM-DD>&_sort=-date&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
 
-`GET <BASE_PATH>/v1/assistito-visualizzazione-andamento-dati-clinici/Observation` — intervallo di date pari a 3, 6 o 12 mesi.
-`GET <BASE_PATH>/v1/professionista-visualizzazione-andamento-dati-clinici/Observation` — intervallo di date non superiore a 5 anni; con `_count=1` e `_sort=-date` restituisce l'ultimo dato disponibile.
+**MedicationStatement**: codice ATC (`2.16.840.1.113883.6.73`), AIC (`2.16.840.1.113883.2.9.6.1.5`) o GE (`2.16.840.1.113883.2.9.6.1.51`).
 
-| Parametro             | Obbl. | Tipo            | Valori ammessi            | Descrizione                                 |
-| --------------------- | ----- | --------------- | ------------------------- | ------------------------------------------- |
-| code                  | Sì    | String          | `[SYSTEM]\|[CODE]`        | Codice dell'osservazione                    |
-| date                  | Sì    | array of String | Dinamico                  | Intervallo (geYYYY-MM-DD / leYYYY-MM-DD)    |
-| patient.identifier    | Sì    | String          | Dinamico                  | Codice fiscale del paziente                 |
-| _sort                 | Sì    | String          | date, -date               | Ordinamento                                 |
-| _revinclude           | Sì    | String          | Composition:entry         | Includi Composition                         |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related | Includi DocumentReference                   |
-| _count                | No    | integer         | max 10                    | Risultati per pagina                        |
+```
+GET <BASE>/MedicationStatement?patient.identifier=<CODICE_FISCALE>&code=<SYSTEM>|<CODICE>&_sort=-effective&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
 
-### Parametri clinici rilevanti (Professionista)
+**MedicationDispense**: codice AIC.
 
-`GET <BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Observation` — stessi parametri della variante Dati clinici (Assistito), con `_count` obbligatorio e system code estesi (vedi sopra).
+```
+GET <BASE>/MedicationDispense?patient.identifier=<CODICE_FISCALE>&code=2.16.840.1.113883.2.9.6.1.5|<CODICE>&_sort=-whenhandedover&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
 
-### Dettaglio sintesi eventi (Assistito e Professionista)
+**Observation**: codice LOINC (`2.16.840.1.113883.6.1` o `http://loinc.org`) o ICD-9-CM (`2.16.840.1.113883.6.103`).
 
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/Observation`
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/Observation`
+```
+GET <BASE>/Observation?patient.identifier=<CODICE_FISCALE>&code=<SYSTEM>|<CODICE>&_sort=-date&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
 
-| Parametro             | Obbl. | Tipo   | Valori ammessi            | Descrizione                  |
-| --------------------- | ----- | ------ | ------------------------- | ---------------------------- |
-| encounter             | Sì    | String | Dinamico                  | Id dell'Encounter correlato  |
-| patient.identifier    | Sì    | String | Dinamico                  | Codice fiscale del paziente  |
-| _revinclude           | Sì    | String | Composition:entry         | Includi Composition          |
-| _revinclude:iterate   | Sì    | String | DocumentReference:related | Includi DocumentReference    |
-| code                  | No    | String | `[SYSTEM]\|[CODE]`        | Codice dell'osservazione     |
+**Procedure**: codice ICD-9-CM procedura.
 
-## 3.8 Procedure
+```
+GET <BASE>/Procedure?patient.identifier=<CODICE_FISCALE>&code=2.16.840.1.113883.6.104|<CODICE>&date=ge<YYYY-MM-DD>&_sort=-date&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
 
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-clinici/Procedure`
-`GET <BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Procedure` (con `_count` obbligatorio e `date` facoltativo, max 5 anni)
+**DiagnosticReport**: codice LOINC del referto.
 
-| Parametro             | Obbl. | Tipo            | Valori ammessi                    | Descrizione                    |
-| --------------------- | ----- | --------------- | --------------------------------- | ------------------------------ |
-| code                  | Sì    | String          | `2.16.840.1.113883.6.104\|[Code]` | Codice ICD-9-CM procedura      |
-| patient.identifier    | Sì    | String          | Dinamico                          | Codice fiscale del paziente    |
-| _sort                 | Sì    | String          | date, -date                       | Ordinamento                    |
-| date                  | Sì    | array of String | Dinamico                          | Data (YYYY-MM-DD, max 5 anni)  |
-| _revinclude           | Sì    | String          | Composition:entry                 | Includi Composition            |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related         | Includi DocumentReference      |
-| _count                | No    | integer         | max 10                            | Risultati per pagina           |
-
-## 3.9 DiagnosticReport
-
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-clinici/DiagnosticReport` — è obbligatorio valorizzare almeno uno tra `date` e `_count`.
-`GET <BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/DiagnosticReport` (con `_count` obbligatorio e `date` max 5 anni)
-
-| Parametro             | Obbl. | Tipo    | Valori ammessi                  | Descrizione                  |
-| --------------------- | ----- | ------- | ------------------------------- | ---------------------------- |
-| code                  | Sì    | String  | `2.16.840.1.113883.6.1\|[Code]` | Codice LOINC del referto     |
-| patient.identifier    | Sì    | String  | Dinamico                        | Codice fiscale del paziente  |
-| _sort                 | Sì    | String  | date, -date                     | Ordinamento                  |
-| _revinclude           | Sì    | String  | Composition:entry               | Includi Composition          |
-| _revinclude:iterate   | Sì    | String  | DocumentReference:related       | Includi DocumentReference    |
-| date                  | No    | String  | Dinamico                        | Data (YYYY-MM-DD)            |
-| _count                | No    | integer | max 10                          | Risultati per pagina         |
-
-## 3.10 Immunization
-
-System ammessi per `vaccine-code`: `2.16.840.1.113883.2.9.6.1.5` (AIC), `2.16.840.1.113883.6.73` (ATC).
-
-### Dati clinici (Assistito) e Vaccinazioni (Professionista)
-
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-clinici/Immunization`
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-vaccinazioni/Immunization` — ammette in più il parametro facoltativo `_include=Immunization:location`.
-
-| Parametro             | Obbl. | Tipo            | Valori ammessi            | Descrizione                  |
-| --------------------- | ----- | --------------- | ------------------------- | ---------------------------- |
-| patient.identifier    | Sì    | String          | Dinamico                  | Codice fiscale del paziente  |
-| vaccine-code          | Sì    | String          | `[SYSTEM]\|[CODE]`        | Codice del vaccino           |
-| _sort                 | Sì    | String          | date, -date               | Ordinamento                  |
-| _revinclude           | Sì    | String          | Composition:entry         | Includi Composition          |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related | Includi DocumentReference    |
-| date                  | No    | array of String | Dinamico                  | Data (YYYY-MM-DD)            |
-| _count                | No    | integer         | max 10                    | Risultati per pagina         |
-
-### Dettaglio sintesi eventi (Assistito e Professionista)
-
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/Immunization`
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/Immunization`
-
-| Parametro             | Obbl. | Tipo   | Valori ammessi            | Descrizione                  |
-| --------------------- | ----- | ------ | ------------------------- | ---------------------------- |
-| patient.identifier    | Sì    | String | Dinamico                  | Codice fiscale del paziente  |
-| encounter             | Sì    | String | Dinamico                  | Id dell'Encounter            |
-| _revinclude           | Sì    | String | Composition:entry         | Includi Composition          |
-| _revinclude:iterate   | Sì    | String | DocumentReference:related | Includi DocumentReference    |
-
-### Parametri clinici rilevanti (Professionista)
-
-`GET <BASE_PATH>/v1/professionista-parametri-clinici-rilevanti/Immunization` — stessi parametri della variante Dati clinici, con `_count` obbligatorio e fisso a `1` e `date` limitato a 5 anni.
-
-## 3.11 ImmunizationRecommendation
-
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-vaccinazioni/ImmunizationRecommendation`
-
-| Parametro          | Obbl. | Tipo            | Valori ammessi                 | Descrizione                  |
-| ------------------ | ----- | --------------- | ------------------------------ | ---------------------------- |
-| patient.identifier | Sì    | String          | Dinamico                       | Codice fiscale del paziente  |
-| _sort              | No    | String          | date, -date                    | Ordinamento                  |
-| date               | No    | array of String | Dinamico                       | Data (max 5 anni)            |
-| vaccine-type       | No    | String          | AIC, ATC (`[SYSTEM]\|[CODE]`)  | Tipo di vaccino              |
-| _count             | No    | integer         | min 1, max 10, default 10      | Risultati per pagina         |
-
-## 3.12 Encounter
-
-### Sintesi eventi (Assistito e Professionista)
-
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi/Encounter`
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi/Encounter`
-
-È obbligatorio valorizzare almeno uno tra `date` e `_count`.
-
-| Parametro             | Obbl. | Tipo            | Valori ammessi                                                                             | Descrizione                    |
-| --------------------- | ----- | --------------- | ------------------------------------------------------------------------------------------ | ------------------------------ |
-| patient.identifier    | Sì    | String          | Dinamico                                                                                   | Codice fiscale del paziente    |
-| _sort                 | Sì    | String          | date, -date                                                                                | Ordinamento                    |
-| _revinclude           | Sì    | array           | Composition:entry                                                                          | Includi Composition            |
-| _revinclude:iterate   | Sì    | String          | DocumentReference:related                                                                  | Includi DocumentReference      |
-| _include              | Sì    | array of String | Encounter:location, Encounter:participant                                                  | Includi risorse correlate      |
-| _include:iterate      | Sì    | array of String | Location:organization, PractitionerRole:practitioner, Organization:partof, Composition:author | Inclusioni iterative        |
-| date                  | No    | String          | Dinamico                                                                                   | Data (YYYY-MM-DD, max 5 anni)  |
-| _count                | No    | integer         | max 10                                                                                     | Risultati per pagina           |
-
-### Ricovero/PS (Professionista)
-
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-ricovero-ps/Encounter`
-
-| Parametro                                 | Obbl. | Tipo            | Valori ammessi                                                                             | Descrizione                          |
-| ----------------------------------------- | ----- | --------------- | ------------------------------------------------------------------------------------------ | ------------------------------------ |
-| class                                     | Sì    | array of String | EMER, IMP                                                                                  | Classe dell'Encounter                |
-| date                                      | Sì    | array of String | Dinamico                                                                                   | Data (YYYY-MM-DD, max 5 anni)        |
-| patient.identifier                        | Sì    | String          | Dinamico                                                                                   | Codice fiscale del paziente          |
-| _sort                                     | Sì    | String          | date, -date                                                                                | Ordinamento                          |
-| _revinclude                               | Sì    | array of String | Composition:entry, Composition:encounter, Condition:encounter                              | Includi risorse correlate            |
-| _revinclude:iterate                       | Sì    | String          | DocumentReference:related                                                                  | Includi DocumentReference            |
-| _include                                  | Sì    | array of String | Encounter:location, Encounter:participant                                                  | Includi risorse correlate            |
-| _include:iterate                          | Sì    | array of String | Location:organization, PractitionerRole:practitioner, Organization:partof, Composition:author | Inclusioni iterative              |
-| location.organization.identifier          | No    | String          | Dinamico                                                                                   | Filtro per struttura sanitaria       |
-| _has:Observation:encounter:value-concept  | No    | String          | Dinamico                                                                                   | Filtro per valore di Observation     |
-| _has:Condition:encounter:code             | No    | String          | Dinamico                                                                                   | Filtro per codice di Condition       |
-| _count                                    | No    | integer         | max 10                                                                                     | Risultati per pagina                 |
-
-### Prestazioni (Professionista)
-
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-prestazioni/Encounter`
-
-| Parametro                               | Obbl. | Tipo            | Valori ammessi                                                                                   | Descrizione                                |
-| --------------------------------------- | ----- | --------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------ |
-| class                                   | Sì    | String          | AMB                                                                                              | Classe dell'Encounter                      |
-| date                                    | Sì    | array of String | Dinamico                                                                                         | Data (YYYY-MM-DD, max 5 anni)              |
-| patient.identifier                      | Sì    | String          | Dinamico                                                                                         | Codice fiscale del paziente                |
-| _sort                                   | Sì    | String          | date, -date                                                                                      | Ordinamento                                |
-| _revinclude                             | Sì    | array of String | Composition:entry, Composition:encounter, ServiceRequest:encounter, Condition:encounter          | Includi risorse correlate                  |
-| _revinclude:iterate                     | Sì    | String          | DocumentReference:related                                                                        | Includi DocumentReference                  |
-| _include                                | Sì    | array of String | Encounter:location, Encounter:participant                                                        | Includi risorse correlate                  |
-| _include:iterate                        | Sì    | array of String | Location:organization, PractitionerRole:practitioner, Organization:partof, Composition:author    | Inclusioni iterative                       |
-| _has:ServiceRequest:encounter:category  | Sì    | String          | `[System]\|[COD_BRANCA]`                                                                         | Filtro per categoria di ServiceRequest     |
-| _count                                  | No    | integer         | max 10                                                                                           | Risultati per pagina                       |
-
-## 3.13 ImagingStudy
-
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-sintesi-eventi-dettaglio/ImagingStudy`
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-sintesi-eventi-dettaglio/ImagingStudy`
-
-| Parametro             | Obbl. | Tipo   | Valori ammessi            | Descrizione                  |
-| --------------------- | ----- | ------ | ------------------------- | ---------------------------- |
-| patient.identifier    | Sì    | String | Dinamico                  | Codice fiscale del paziente  |
-| encounter             | Sì    | String | Dinamico                  | Id dell'Encounter            |
-| _revinclude           | Sì    | String | Composition:entry         | Includi Composition          |
-| _revinclude:iterate   | Sì    | String | DocumentReference:related | Includi DocumentReference    |
-
-## 3.14 Location
-
-`GET <BASE_PATH>/v1/professionista-consultazione-dati-ricovero-ps/Location` — restituisce strutture e reparti associati a Encounter di ricovero o pronto soccorso.
-
-| Parametro                                    | Obbl. | Tipo            | Valori ammessi            | Descrizione                        |
-| -------------------------------------------- | ----- | --------------- | ------------------------- | ---------------------------------- |
-| _has:Encounter:location:patient.identifier   | Sì    | String          | Dinamico                  | Codice fiscale del paziente        |
-| _has:Encounter:location:class                | Sì    | String          | Dinamico                  | Classe dell'Encounter associato    |
-| _include                                     | Sì    | array of String | Location:organization     | Includi Organization               |
-| _revinclude                                  | Sì    | String          | Composition:entry         | Includi Composition                |
-| _revinclude:iterate                          | Sì    | String          | DocumentReference:related | Includi DocumentReference          |
-| _count                                       | No    | integer         | max 10                    | Risultati per pagina               |
-
-## 3.15 AuditEvent
-
-`GET <BASE_PATH>/v1/assistito-consultazione-dati-accesso/AuditEvent` — eventi di accesso ai dati dell'assistito. È obbligatorio valorizzare almeno uno tra `date` e `_count`.
-
-| Parametro          | Obbl. | Tipo            | Valori ammessi | Descrizione                    |
-| ------------------ | ----- | --------------- | -------------- | ------------------------------ |
-| patient.identifier | Sì    | String          | Dinamico       | Codice fiscale del paziente    |
-| _sort              | Sì    | String          | date, -date    | Ordinamento                    |
-| entity             | No    | String          | Dinamico       | Entità coinvolta nell'evento   |
-| date               | No    | array of String | Dinamico       | Data (YYYY-MM-DD)              |
-| _count             | No    | integer         | max 10         | Risultati per pagina           |
+```
+GET <BASE>/DiagnosticReport?patient.identifier=<CODICE_FISCALE>&code=2.16.840.1.113883.6.1|<CODICE>&_sort=-date&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+**Immunization**: codice del vaccino AIC (`2.16.840.1.113883.2.9.6.1.5`) o ATC (`2.16.840.1.113883.6.73`).
+
+```
+GET <BASE>/Immunization?patient.identifier=<CODICE_FISCALE>&vaccine-code=<SYSTEM>|<CODICE>&_sort=-date&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+## 5.2 Andamento dati clinici
+
+Andamento nel tempo di un'osservazione in un intervallo di date. Per l'assistito si suggeriscono intervalli di 3, 6 o 12 mesi. Per l'operatore, con `_sort=-date` e `_count=1` si ottiene l'ultimo dato disponibile.
+
+**Observation**
+
+```
+GET <BASE>/Observation?patient.identifier=<CODICE_FISCALE>&code=<SYSTEM>|<CODICE>&date=ge<YYYY-MM-DD>&date=le<YYYY-MM-DD>&_sort=-date&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+## 5.3 Sintesi eventi
+
+Elenco degli eventi sanitari dell'assistito, con le strutture, i reparti e i professionisti coinvolti.
+
+**Encounter** (assistito e operatore)
+
+```
+GET <BASE>/Encounter?patient.identifier=<CODICE_FISCALE>&_sort=-date&_count=10&_include=Encounter:location&_include=Encounter:participant&_include:iterate=Location:organization&_include:iterate=PractitionerRole:practitioner&_include:iterate=Organization:partof&_include:iterate=Composition:author&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+**Condition** (operatore): condizioni con l'Encounter collegato e le relative strutture e professionisti.
+
+```
+GET <BASE>/Condition?patient.identifier=<CODICE_FISCALE>&_sort=-onset-date&_count=10&_include=Condition:encounter&_include:iterate=Encounter:location&_include:iterate=Location:organization&_include:iterate=Encounter:participant&_include:iterate=PractitionerRole:practitioner&_include:iterate=Organization:partof&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+## 5.4 Dettaglio sintesi eventi
+
+Dati collegati a uno specifico evento, a partire dall'id dell'Encounter ottenuto con lo scenario 5.3.
+
+**Observation**
+
+```
+GET <BASE>/Observation?patient.identifier=<CODICE_FISCALE>&encounter=<ID_ENCOUNTER>&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+**Immunization**
+
+```
+GET <BASE>/Immunization?patient.identifier=<CODICE_FISCALE>&encounter=<ID_ENCOUNTER>&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+**ImagingStudy**
+
+```
+GET <BASE>/ImagingStudy?patient.identifier=<CODICE_FISCALE>&encounter=<ID_ENCOUNTER>&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+## 5.5 Dossier farmaceutico
+
+Consultazione di allergie, prescrizioni, erogazioni e somministrazioni di farmaci.
+
+**AllergyIntolerance**
+
+```
+GET <BASE>/AllergyIntolerance?patient.identifier=<CODICE_FISCALE>&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+**MedicationDispense**: con il farmaco e la prescrizione collegati.
+
+```
+GET <BASE>/MedicationDispense?patient.identifier=<CODICE_FISCALE>&whenhandedover=ge<YYYY-MM-DD>&whenhandedover=le<YYYY-MM-DD>&_sort=-whenhandedover&_count=10&_include=MedicationDispense:medication&_include=MedicationDispense:prescription&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+**MedicationRequest**: con il farmaco, il prescrittore e l'Encounter collegati.
+
+```
+GET <BASE>/MedicationRequest?patient.identifier=<CODICE_FISCALE>&authoredon=ge<YYYY-MM-DD>&authoredon=le<YYYY-MM-DD>&_sort=-authoredon&_count=10&_include=MedicationRequest:medication&_include=MedicationRequest:requester&_include=MedicationRequest:encounter&_include:iterate=Encounter:location&_include:iterate=Location:organization&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+**MedicationAdministration**: con il farmaco, il contesto e la richiesta collegati.
+
+```
+GET <BASE>/MedicationAdministration?patient.identifier=<CODICE_FISCALE>&effective-time=ge<YYYY-MM-DD>&effective-time=le<YYYY-MM-DD>&_sort=-effective-time&_count=10&_include=MedicationAdministration:medication&_include=MedicationAdministration:context&_include=MedicationAdministration:request&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+## 5.6 Accesso ai dati
+
+Eventi di accesso ai dati dell'assistito.
+
+**AuditEvent**
+
+```
+GET <BASE>/AuditEvent?patient.identifier=<CODICE_FISCALE>&date=ge<YYYY-MM-DD>&_sort=-date&_count=10
+```
+
+## 5.7 Vaccinazioni
+
+Vaccinazioni eseguite e raccomandate.
+
+**Immunization**: con la struttura in cui è stata eseguita la vaccinazione.
+
+```
+GET <BASE>/Immunization?patient.identifier=<CODICE_FISCALE>&vaccine-code=<SYSTEM>|<CODICE>&_sort=-date&_count=10&_include=Immunization:location&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+**ImmunizationRecommendation**: tipo di vaccino AIC o ATC.
+
+```
+GET <BASE>/ImmunizationRecommendation?patient.identifier=<CODICE_FISCALE>&vaccine-type=<SYSTEM>|<CODICE>&_sort=-date&_count=10
+```
+
+## 5.8 Ricovero e pronto soccorso
+
+Ricoveri (`IMP`) e accessi in pronto soccorso (`EMER`), con diagnosi, strutture e reparti.
+
+**Encounter**: con le Condition e le Composition collegate all'Encounter. Si può filtrare per struttura con `location.organization.identifier`, per valore di Observation con `_has:Observation:encounter:value-concept` e per codice di Condition con `_has:Condition:encounter:code`.
+
+```
+GET <BASE>/Encounter?patient.identifier=<CODICE_FISCALE>&class=IMP,EMER&date=ge<YYYY-MM-DD>&_sort=-date&_count=10&_include=Encounter:location&_include=Encounter:participant&_include:iterate=Location:organization&_include:iterate=PractitionerRole:practitioner&_include:iterate=Organization:partof&_include:iterate=Composition:author&_revinclude=Composition:entry&_revinclude=Composition:encounter&_revinclude=Condition:encounter&_revinclude:iterate=DocumentReference:related
+```
+
+**Condition**
+
+```
+GET <BASE>/Condition?patient.identifier=<CODICE_FISCALE>&encounter.class=IMP,EMER&_count=10&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+**Location**: strutture e reparti associati agli Encounter di ricovero o pronto soccorso.
+
+```
+GET <BASE>/Location?_has:Encounter:location:patient.identifier=<CODICE_FISCALE>&_has:Encounter:location:class=IMP&_count=10&_include=Location:organization&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+## 5.9 Prestazioni
+
+Prestazioni ambulatoriali (`AMB`) per branca specialistica.
+
+**Encounter**: con le ServiceRequest, le Condition e le Composition collegate all'Encounter.
+
+```
+GET <BASE>/Encounter?patient.identifier=<CODICE_FISCALE>&class=AMB&date=ge<YYYY-MM-DD>&_has:ServiceRequest:encounter:category=<SYSTEM>|<COD_BRANCA>&_sort=-date&_count=10&_include=Encounter:location&_include=Encounter:participant&_include:iterate=Location:organization&_include:iterate=PractitionerRole:practitioner&_include:iterate=Organization:partof&_include:iterate=Composition:author&_revinclude=Composition:entry&_revinclude=Composition:encounter&_revinclude=ServiceRequest:encounter&_revinclude=Condition:encounter&_revinclude:iterate=DocumentReference:related
+```
+
+## 5.10 Parametri clinici rilevanti
+
+Ultimo dato disponibile per un codice. Le ricerche sono le stesse dello scenario 5.1, con `_sort` decrescente e `_count=1`. Per Observation è utilizzabile anche il Nomenclatore tariffario Min./Reg. (`2.16.840.1.113883.2.9.2.30.4.1`).
+
+Esempio con **Condition**:
+
+```
+GET <BASE>/Condition?patient.identifier=<CODICE_FISCALE>&code=2.16.840.1.113883.6.103|<CODICE>&_sort=-onset-date&_count=1&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```
+
+Esempio con **Observation**:
+
+```
+GET <BASE>/Observation?patient.identifier=<CODICE_FISCALE>&code=<SYSTEM>|<CODICE>&_sort=-date&_count=1&_revinclude=Composition:entry&_revinclude:iterate=DocumentReference:related
+```

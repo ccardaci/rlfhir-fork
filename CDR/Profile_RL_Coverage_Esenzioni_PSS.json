@@ -19,16 +19,17 @@
         "path": "Coverage"
       },
       {
-        "id": "Coverage.type",
-        "path": "Coverage.type",
-        "short": "Codice dell'esenzione",
-        "min": 0,
+        "id": "Coverage.status",
+        "path": "Coverage.status",
+        "short": "Stato dell'esenzione",
+        "comment": "Valore previsto: active | cancelled. active: esenzione valida; cancelled: esenzione sospesa, annullata o conclusa.",
+        "min": 1,
         "max": "1"
       },
       {
-        "id": "Coverage.type.coding.code",
-        "path": "Coverage.type.coding.code",
-        "short": "Valore del codice",
+        "id": "Coverage.type",
+        "path": "Coverage.type",
+        "short": "Codice dell'esenzione",
         "min": 0,
         "max": "1"
       },
@@ -49,6 +50,13 @@
         "max": "1"
       },
       {
+        "id": "Coverage.type.coding.code",
+        "path": "Coverage.type.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Coverage.type.coding.display",
         "path": "Coverage.type.coding.display",
         "short": "Descrizione leggibile del codice",
@@ -56,12 +64,19 @@
         "max": "1"
       },
       {
-        "id": "Coverage.status",
-        "path": "Coverage.status",
-        "short": "Stato dell'esenzione",
-        "comment": "Valore previsto: active | cancelled. active: esenzione valida; cancelled: esenzione sospesa, annullata o conclusa.",
+        "id": "Coverage.beneficiary",
+        "path": "Coverage.beneficiary",
+        "short": "Beneficiario del piano",
         "min": 1,
-        "max": "1"
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ]
       },
       {
         "id": "Coverage.period",
@@ -83,6 +98,23 @@
         "short": "Data di fine validità dell'esenzione",
         "min": 0,
         "max": "1"
+      },
+      {
+        "id": "Coverage.payor",
+        "path": "Coverage.payor",
+        "short": "Soggetto responsabile del pagamento",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLRelatedPersonCore"
+            ]
+          }
+        ]
       },
       {
         "id": "Coverage.class",
@@ -111,38 +143,6 @@
         "short": "Valore dell'esenzione",
         "min": 1,
         "max": "1"
-      },
-      {
-        "id": "Coverage.beneficiary",
-        "path": "Coverage.beneficiary",
-        "short": "Beneficiario del piano",
-        "min": 1,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "Coverage.payor",
-        "path": "Coverage.payor",
-        "short": "Soggetto responsabile del pagamento",
-        "min": 1,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore",
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore",
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLRelatedPersonCore"
-            ]
-          }
-        ]
       }
     ]
   }

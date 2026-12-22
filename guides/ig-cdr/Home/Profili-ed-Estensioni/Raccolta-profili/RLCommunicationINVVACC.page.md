@@ -61,4 +61,8 @@ Example-Communication-1-INVVACC: {{link:Communication/Example-Communication-1-IN
 <!-- ===================================================FINE SEZIONE=================================================== -->
 
 ## ValueSet
-Il profilo RLCommunicationINVVACC non utilizza ValueSet dedicati: i codici LOINC sono fissati direttamente nel profilo (system `http://loinc.org`, OID 2.16.840.1.113883.6.1).
+Il profilo RLCommunicationINVVACC non utilizza ValueSet dedicati: 
+
+| Nome | Descrizione | Riferimento al dettaglio della codifica |
+|---|---|---|
+| code | Codice | La codifica è definita dal sistema `http://loinc.org`, OID 2.16.840.1.113883.6.1 |

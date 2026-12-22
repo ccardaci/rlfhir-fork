@@ -19,18 +19,19 @@
         "path": "Observation"
       },
       {
+        "id": "Observation.status",
+        "path": "Observation.status",
+        "short": "Indica lo stato dell’osservazione",
+        "comment": "Riferimento: https://develop.art-decor.org/ad/",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final"
+      },
+      {
         "id": "Observation.code",
         "path": "Observation.code",
         "short": "Codice identificativo",
         "min": 1,
-        "max": "1"
-      },
-      {
-        "id": "Observation.code.coding.code",
-        "path": "Observation.code.coding.code",
-        "short": "Valore del codice",
-        "comment": "Riferimento: https://develop.art-decor.org/ad/",
-        "min": 0,
         "max": "1"
       },
       {
@@ -50,64 +51,19 @@
         "fixedString": "ProblemObservation_PSSIT"
       },
       {
-        "id": "Observation.code.coding.display",
-        "path": "Observation.code.coding.display",
-        "short": "Descrizione leggibile del codice",
-        "min": 0,
-        "max": "1"
-      },
-      {
-        "id": "Observation.status",
-        "path": "Observation.status",
-        "short": "Indica lo stato dell’osservazione",
-        "comment": "Riferimento: https://develop.art-decor.org/ad/",
-        "min": 1,
-        "max": "1",
-        "fixedCode": "final"
-      },
-      {
-        "id": "Observation.value[x]",
-        "path": "Observation.value[x]",
-        "short": "Codice identificativo",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "CodeableConcept"
-          }
-        ]
-      },
-      {
-        "id": "Observation.valueCodeableConcept.coding.code",
-        "path": "Observation.valueCodeableConcept.coding.code",
+        "id": "Observation.code.coding.code",
+        "path": "Observation.code.coding.code",
         "short": "Valore del codice",
         "comment": "Riferimento: https://develop.art-decor.org/ad/",
         "min": 0,
         "max": "1"
       },
       {
-        "id": "Observation.valueCodeableConcept.coding.system",
-        "path": "Observation.valueCodeableConcept.coding.system",
-        "short": "Sistema di codifica",
-        "min": 0,
-        "max": "1",
-        "fixedUri": "urn:oid:2.16.840.1.113883.11.22.17"
-      },
-      {
-        "id": "Observation.valueCodeableConcept.coding.version",
-        "path": "Observation.valueCodeableConcept.coding.version",
-        "short": "Versione del sistema di codifica",
-        "min": 0,
-        "max": "1",
-        "fixedString": "IPSNoProbsInfos"
-      },
-      {
-        "id": "Observation.valueCodeableConcept.coding.display",
-        "path": "Observation.valueCodeableConcept.coding.display",
+        "id": "Observation.code.coding.display",
+        "path": "Observation.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
-        "max": "1",
-        "fixedString": "Informazioni non note sull'anamnesi familiare"
+        "max": "1"
       },
       {
         "id": "Observation.subject",
@@ -123,6 +79,50 @@
             ]
           }
         ]
+      },
+      {
+        "id": "Observation.value[x]",
+        "path": "Observation.value[x]",
+        "short": "Codice identificativo",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "Observation.value[x].coding.system",
+        "path": "Observation.value[x].coding.system",
+        "short": "Sistema di codifica",
+        "min": 0,
+        "max": "1",
+        "fixedUri": "urn:oid:2.16.840.1.113883.11.22.17"
+      },
+      {
+        "id": "Observation.value[x].coding.version",
+        "path": "Observation.value[x].coding.version",
+        "short": "Versione del sistema di codifica",
+        "min": 0,
+        "max": "1",
+        "fixedString": "IPSNoProbsInfos"
+      },
+      {
+        "id": "Observation.value[x].coding.code",
+        "path": "Observation.value[x].coding.code",
+        "short": "Valore del codice",
+        "comment": "Riferimento: https://develop.art-decor.org/ad/",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Observation.value[x].coding.display",
+        "path": "Observation.value[x].coding.display",
+        "short": "Descrizione leggibile del codice",
+        "min": 0,
+        "max": "1",
+        "fixedString": "Informazioni non note sull'anamnesi familiare"
       }
     ]
   }

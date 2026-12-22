@@ -1,6 +1,6 @@
 # {{page-title}}
 
-Questa Implementation Guide (IG) FHIR R4 descrive il modello dati del **Clinical Data Repository (CDR)** di Regione Lombardia, il repository regionale che raccoglie i dati sanitari provenienti dai documenti aziendali e li rende disponibili per la consultazione da parte delle aziende che gli hanno prodotti.
+Questa Implementation Guide (IG) FHIR R4 descrive il modello dati del **Clinical Data Repository (CDR)** di Regione Lombardia, il repository regionale che raccoglie i dati sanitari provenienti dai documenti aziendali e li rende disponibili per la consultazione da parte delle aziende che li hanno prodotti.
 
 I profili definiti in questa guida stabiliscono vincoli e regole comuni per la rappresentazione e lo scambio di questi dati, con l'obiettivo di favorire implementazioni coerenti tra i sistemi che interagiscono con il CDR.
 

@@ -19,17 +19,18 @@
         "path": "Observation"
       },
       {
+        "id": "Observation.status",
+        "path": "Observation.status",
+        "short": "Indica lo stato dell’osservazione",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final"
+      },
+      {
         "id": "Observation.code",
         "path": "Observation.code",
         "short": "Codice identificativo",
         "min": 1,
-        "max": "1"
-      },
-      {
-        "id": "Observation.code.coding.code",
-        "path": "Observation.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
         "max": "1"
       },
       {
@@ -47,6 +48,13 @@
         "max": "1"
       },
       {
+        "id": "Observation.code.coding.code",
+        "path": "Observation.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Observation.code.coding.display",
         "path": "Observation.code.coding.display",
         "short": "Descrizione leggibile del codice",
@@ -54,12 +62,19 @@
         "max": "1"
       },
       {
-        "id": "Observation.status",
-        "path": "Observation.status",
-        "short": "Indica lo stato dell’osservazione",
-        "min": 1,
+        "id": "Observation.subject",
+        "path": "Observation.subject",
+        "short": "Soggetto a cui si riferisce l’osservazione",
+        "min": 0,
         "max": "1",
-        "fixedCode": "final"
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ]
       },
       {
         "id": "Observation.effective[x]",
@@ -80,21 +95,6 @@
         "comment": "Suggerimenti di valorizzazione: - Se Observation.code = 11295-3 (“Impegno attuale”), si suggerisce di valorizzare value[x] con un codice della classificazione ISTAT NUP, con code system 2.16.840.1.113883.2.9.6.2.3; - Per informazioni codificate, utilizzare valueCodeableConcept; - Per informazioni quantitative, utilizzare valueQuantity, specificando valore e unità di misura; - Se l’informazione è disponibile solo in forma testuale, può essere riportata come testo (valueString); - Per osservazioni quantitative sullo stile di vita, prevedere unità di misura coerenti con la frequenza (es. giorno, settimana, anno).",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Observation.subject",
-        "path": "Observation.subject",
-        "short": "Soggetto a cui si riferisce l’osservazione",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
-            ]
-          }
-        ]
       }
     ]
   }

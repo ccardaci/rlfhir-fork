@@ -19,19 +19,19 @@
         "path": "Observation"
       },
       {
+        "id": "Observation.status",
+        "path": "Observation.status",
+        "short": "Indica lo stato dell’osservazione",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final"
+      },
+      {
         "id": "Observation.code",
         "path": "Observation.code",
         "short": "Codice identificativo",
         "min": 1,
         "max": "1"
-      },
-      {
-        "id": "Observation.code.coding.code",
-        "path": "Observation.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "ASSERTION"
       },
       {
         "id": "Observation.code.coding.system",
@@ -49,86 +49,17 @@
         "max": "1"
       },
       {
+        "id": "Observation.code.coding.code",
+        "path": "Observation.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "ASSERTION"
+      },
+      {
         "id": "Observation.code.coding.display",
         "path": "Observation.code.coding.display",
         "short": "Descrizione leggibile del codice",
-        "min": 0,
-        "max": "1"
-      },
-      {
-        "id": "Observation.status",
-        "path": "Observation.status",
-        "short": "Indica lo stato dell’osservazione",
-        "min": 1,
-        "max": "1",
-        "fixedCode": "final"
-      },
-      {
-        "id": "Observation.effective[x]",
-        "path": "Observation.effective[x]",
-        "short": "Periodo di rilevazione dell'informazione",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "Period"
-          }
-        ]
-      },
-      {
-        "id": "Observation.effectivePeriod.start",
-        "path": "Observation.effectivePeriod.start",
-        "short": "Data di inizio rilevazione dell’informazione",
-        "min": 0,
-        "max": "1"
-      },
-      {
-        "id": "Observation.effectivePeriod.end",
-        "path": "Observation.effectivePeriod.end",
-        "short": "Data di fine rilevazione dell’informazione",
-        "min": 0,
-        "max": "1"
-      },
-      {
-        "id": "Observation.value[x]",
-        "path": "Observation.value[x]",
-        "short": "Codice identificativo",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "CodeableConcept"
-          }
-        ]
-      },
-      {
-        "id": "Observation.valueCodeableConcept.coding.code",
-        "path": "Observation.valueCodeableConcept.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1"
-      },
-      {
-        "id": "Observation.valueCodeableConcept.coding.system",
-        "path": "Observation.valueCodeableConcept.coding.system",
-        "short": "Sistema di codifica",
-        "comment": "Riferimento: https://develop.art-decor.org/ad/#/hl7itig-/terminology/valueset/2.16.840.1.113883.3.1937.777.63.11.49/2024-02-14T09:48:15",
-        "min": 0,
-        "max": "1",
-        "fixedUri": "urn:oid:2.16.840.1.113883.2.9.5.2.8"
-      },
-      {
-        "id": "Observation.valueCodeableConcept.coding.version",
-        "path": "Observation.valueCodeableConcept.coding.version",
-        "short": "Versione del sistema di codifica",
-        "min": 0,
-        "max": "1"
-      },
-      {
-        "id": "Observation.valueCodeableConcept.coding.display",
-        "path": "Observation.valueCodeableConcept.coding.display",
-        "short": "Descrizione leggibile del codice",
-        "comment": "Valore previsto: Assistenza Domiciliare Integrata | Assistenza Domiciliare Programmata.",
         "min": 0,
         "max": "1"
       },
@@ -146,6 +77,75 @@
             ]
           }
         ]
+      },
+      {
+        "id": "Observation.effective[x]",
+        "path": "Observation.effective[x]",
+        "short": "Periodo di rilevazione dell'informazione",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Period"
+          }
+        ]
+      },
+      {
+        "id": "Observation.effective[x].start",
+        "path": "Observation.effective[x].start",
+        "short": "Data di inizio rilevazione dell’informazione",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Observation.effective[x].end",
+        "path": "Observation.effective[x].end",
+        "short": "Data di fine rilevazione dell’informazione",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Observation.value[x]",
+        "path": "Observation.value[x]",
+        "short": "Codice identificativo",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "Observation.value[x].coding.system",
+        "path": "Observation.value[x].coding.system",
+        "short": "Sistema di codifica",
+        "comment": "Riferimento: https://develop.art-decor.org/ad/#/hl7itig-/terminology/valueset/2.16.840.1.113883.3.1937.777.63.11.49/2024-02-14T09:48:15",
+        "min": 0,
+        "max": "1",
+        "fixedUri": "urn:oid:2.16.840.1.113883.2.9.5.2.8"
+      },
+      {
+        "id": "Observation.value[x].coding.version",
+        "path": "Observation.value[x].coding.version",
+        "short": "Versione del sistema di codifica",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Observation.value[x].coding.code",
+        "path": "Observation.value[x].coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Observation.value[x].coding.display",
+        "path": "Observation.value[x].coding.display",
+        "short": "Descrizione leggibile del codice",
+        "comment": "Valore previsto: Assistenza Domiciliare Integrata | Assistenza Domiciliare Programmata.",
+        "min": 0,
+        "max": "1"
       }
     ]
   }

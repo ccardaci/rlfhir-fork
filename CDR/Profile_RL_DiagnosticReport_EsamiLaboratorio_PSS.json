@@ -19,18 +19,39 @@
         "path": "DiagnosticReport"
       },
       {
-        "id": "DiagnosticReport.code",
-        "path": "DiagnosticReport.code",
-        "short": "Codice del referto diagnostico",
+        "id": "DiagnosticReport.identifier",
+        "path": "DiagnosticReport.identifier",
+        "short": "Identificativo indipendente dalla versione",
         "min": 1,
         "max": "1"
       },
       {
-        "id": "DiagnosticReport.code.coding.code",
-        "path": "DiagnosticReport.code.coding.code",
-        "short": "Valore del codice",
-        "comment": "L'attributo riporta il codice che identifica il tipo di batteria di esami effettuata.",
+        "id": "DiagnosticReport.basedOn",
+        "path": "DiagnosticReport.basedOn",
+        "short": "Reference a una o più prestazioni richieste associate al referto",
         "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLServiceRequestCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DiagnosticReport.status",
+        "path": "DiagnosticReport.status",
+        "short": "Stato del referto",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "DiagnosticReport.code",
+        "path": "DiagnosticReport.code",
+        "short": "Codice del referto diagnostico",
+        "min": 1,
         "max": "1"
       },
       {
@@ -48,51 +69,18 @@
         "max": "1"
       },
       {
+        "id": "DiagnosticReport.code.coding.code",
+        "path": "DiagnosticReport.code.coding.code",
+        "short": "Valore del codice",
+        "comment": "L'attributo riporta il codice che identifica il tipo di batteria di esami effettuata.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "DiagnosticReport.code.coding.display",
         "path": "DiagnosticReport.code.coding.display",
         "short": "Descrizione leggibile del codice",
         "min": 0,
-        "max": "1"
-      },
-      {
-        "id": "DiagnosticReport.status",
-        "path": "DiagnosticReport.status",
-        "short": "Stato del referto",
-        "min": 1,
-        "max": "1"
-      },
-      {
-        "id": "DiagnosticReport.effective[x]",
-        "path": "DiagnosticReport.effective[x]",
-        "short": "Data e ora clinicamente rilevante del referto",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "dateTime"
-          }
-        ]
-      },
-      {
-        "id": "DiagnosticReport.result",
-        "path": "DiagnosticReport.result",
-        "short": "Osservazioni cliniche",
-        "min": 0,
-        "max": "*",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationEsamiLaboratorioPSS"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "DiagnosticReport.identifier",
-        "path": "DiagnosticReport.identifier",
-        "short": "Identificativo indipendente dalla versione",
-        "min": 1,
         "max": "1"
       },
       {
@@ -126,6 +114,18 @@
         ]
       },
       {
+        "id": "DiagnosticReport.effective[x]",
+        "path": "DiagnosticReport.effective[x]",
+        "short": "Data e ora clinicamente rilevante del referto",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
         "id": "DiagnosticReport.performer",
         "path": "DiagnosticReport.performer",
         "short": "Persona o Organizzazione che partecipa all'evento clinico descritto",
@@ -143,16 +143,16 @@
         ]
       },
       {
-        "id": "DiagnosticReport.basedOn",
-        "path": "DiagnosticReport.basedOn",
-        "short": "Reference a una o più prestazioni richieste associate al referto",
+        "id": "DiagnosticReport.result",
+        "path": "DiagnosticReport.result",
+        "short": "Osservazioni cliniche",
         "min": 0,
         "max": "*",
         "type": [
           {
             "code": "Reference",
             "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLServiceRequestCore"
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationEsamiLaboratorioPSS"
             ]
           }
         ]

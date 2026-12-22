@@ -19,6 +19,14 @@
         "path": "MedicationStatement"
       },
       {
+        "id": "MedicationStatement.status",
+        "path": "MedicationStatement.status",
+        "short": "Stato della somministrazione",
+        "comment": "Suggerimento: unknown.",
+        "min": 1,
+        "max": "1"
+      },
+      {
         "id": "MedicationStatement.medication[x]",
         "path": "MedicationStatement.medication[x]",
         "short": "Codice del farmaco",
@@ -31,15 +39,8 @@
         ]
       },
       {
-        "id": "MedicationStatement.medicationCodeableConcept.coding.code",
-        "path": "MedicationStatement.medicationCodeableConcept.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1"
-      },
-      {
-        "id": "MedicationStatement.medicationCodeableConcept.coding.system",
-        "path": "MedicationStatement.medicationCodeableConcept.coding.system",
+        "id": "MedicationStatement.medication[x].coding.system",
+        "path": "MedicationStatement.medication[x].coding.system",
         "short": "Sistema di codifica",
         "comment": "Value set: https://develop.art-decor.org/ad/#/hl7itig-/terminology/valueset/2.16.840.1.113883.3.1937.777.63.11.35.",
         "min": 0,
@@ -47,22 +48,29 @@
         "fixedUri": "urn:oid:2.16.840.1.113883.11.22.15"
       },
       {
-        "id": "MedicationStatement.medicationCodeableConcept.coding.display",
-        "path": "MedicationStatement.medicationCodeableConcept.coding.display",
-        "short": "Descrizione leggibile del codice",
-        "min": 0,
-        "max": "1"
-      },
-      {
-        "id": "MedicationStatement.medicationCodeableConcept.coding.version",
-        "path": "MedicationStatement.medicationCodeableConcept.coding.version",
+        "id": "MedicationStatement.medication[x].coding.version",
+        "path": "MedicationStatement.medication[x].coding.version",
         "short": "Versione del sistema di codifica",
         "min": 0,
         "max": "1"
       },
       {
-        "id": "MedicationStatement.medicationCodeableConcept.text",
-        "path": "MedicationStatement.medicationCodeableConcept.text",
+        "id": "MedicationStatement.medication[x].coding.code",
+        "path": "MedicationStatement.medication[x].coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationStatement.medication[x].coding.display",
+        "path": "MedicationStatement.medication[x].coding.display",
+        "short": "Descrizione leggibile del codice",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationStatement.medication[x].text",
+        "path": "MedicationStatement.medication[x].text",
         "short": "Testo libero",
         "min": 0,
         "max": "1"
@@ -81,14 +89,6 @@
             ]
           }
         ]
-      },
-      {
-        "id": "MedicationStatement.status",
-        "path": "MedicationStatement.status",
-        "short": "Stato della somministrazione",
-        "comment": "Suggerimento: unknown.",
-        "min": 1,
-        "max": "1"
       }
     ]
   }

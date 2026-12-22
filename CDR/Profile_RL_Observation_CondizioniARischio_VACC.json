@@ -19,6 +19,15 @@
         "definition": "Evento o condizione sanitaria correlata alla vaccinazione."
       },
       {
+        "id": "Observation.status",
+        "path": "Observation.status",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final",
+        "definition": "Indica lo stato dell'osservazione.",
+        "comment": "La fonte riportava 'Fixed: completed' (codice non valido per Observation.status); corretto a 'final'."
+      },
+      {
         "id": "Observation.code",
         "path": "Observation.code",
         "min": 1,
@@ -38,7 +47,12 @@
         "path": "Observation.code.coding.version",
         "min": 0,
         "max": "1",
-        "example": [{"label": "Esempio", "valueString": "LOINC 2.19"}]
+        "example": [
+          {
+            "label": "Esempio",
+            "valueString": "LOINC 2.19"
+          }
+        ]
       },
       {
         "id": "Observation.code.coding.code",
@@ -56,13 +70,19 @@
         "fixedString": "Indicazioni per la vaccinazione"
       },
       {
-        "id": "Observation.status",
-        "path": "Observation.status",
-        "min": 1,
+        "id": "Observation.subject",
+        "path": "Observation.subject",
+        "min": 0,
         "max": "1",
-        "fixedCode": "final",
-        "definition": "Indica lo stato dell'osservazione.",
-        "comment": "La fonte riportava 'Fixed: completed' (codice non valido per Observation.status); corretto a 'final'."
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ],
+        "definition": "Riferimento al paziente o soggetto dell'osservazione."
       },
       {
         "id": "Observation.effective[x]",
@@ -89,13 +109,6 @@
         "definition": "Codice identificativo della condizione sanitaria a rischio."
       },
       {
-        "id": "Observation.value[x].coding.code",
-        "path": "Observation.value[x].coding.code",
-        "min": 0,
-        "max": "1",
-        "short": "Valore del codice (es. CODICE CONDIZIONE SANITARIA)"
-      },
-      {
         "id": "Observation.value[x].coding.system",
         "path": "Observation.value[x].coding.system",
         "min": 0,
@@ -110,24 +123,18 @@
         "comment": "Opzioni dalla fonte: 'ICD-9CM' | 'AVN: Condizioni sanitarie a rischio'."
       },
       {
+        "id": "Observation.value[x].coding.code",
+        "path": "Observation.value[x].coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice (es. CODICE CONDIZIONE SANITARIA)"
+      },
+      {
         "id": "Observation.value[x].coding.display",
         "path": "Observation.value[x].coding.display",
         "min": 0,
         "max": "1",
         "short": "Descrizione leggibile del codice (es. DESCRIZIONE CONDIZIONE SANITARIA)"
-      },
-      {
-        "id": "Observation.subject",
-        "path": "Observation.subject",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": ["https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"]
-          }
-        ],
-        "definition": "Riferimento al paziente o soggetto dell'osservazione."
       }
     ]
   }

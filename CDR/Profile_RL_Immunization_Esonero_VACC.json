@@ -27,17 +27,11 @@
         "definition": "Vaccinazione non somministrata (Esonero)."
       },
       {
-        "id": "Immunization.occurrence[x]",
-        "path": "Immunization.occurrence[x]",
-        "min": 1,
+        "id": "Immunization.statusReason",
+        "path": "Immunization.statusReason",
+        "min": 0,
         "max": "1",
-        "type": [
-          {
-            "code": "dateTime"
-          }
-        ],
-        "definition": "Data di dovuta somministrazione del vaccino.",
-        "comment": "Assunta corrispondere alla data di Esonero/Rifiuto."
+        "definition": "Ragione esonero/omissione o differimento."
       },
       {
         "id": "Immunization.vaccineCode",
@@ -45,13 +39,6 @@
         "min": 1,
         "max": "1",
         "definition": "Vaccino che doveva essere somministrato."
-      },
-      {
-        "id": "Immunization.vaccineCode.coding.code",
-        "path": "Immunization.vaccineCode.coding.code",
-        "min": 0,
-        "max": "1",
-        "short": "Codice identificativo del vaccino (es. COD AIC VACC)"
       },
       {
         "id": "Immunization.vaccineCode.coding.system",
@@ -69,11 +56,46 @@
         "fixedString": "AIC"
       },
       {
+        "id": "Immunization.vaccineCode.coding.code",
+        "path": "Immunization.vaccineCode.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice identificativo del vaccino (es. COD AIC VACC)"
+      },
+      {
         "id": "Immunization.vaccineCode.coding.display",
         "path": "Immunization.vaccineCode.coding.display",
         "min": 0,
         "max": "1",
         "short": "Descrizione del vaccino (es. COD ATC VACC)"
+      },
+      {
+        "id": "Immunization.patient",
+        "path": "Immunization.patient",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ],
+        "definition": "Soggetto che avrebbe dovuto essere vaccinato."
+      },
+      {
+        "id": "Immunization.occurrence[x]",
+        "path": "Immunization.occurrence[x]",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ],
+        "definition": "Data di dovuta somministrazione del vaccino.",
+        "comment": "Assunta corrispondere alla data di Esonero/Rifiuto."
       },
       {
         "id": "Immunization.location",
@@ -83,10 +105,19 @@
         "type": [
           {
             "code": "Reference",
-            "targetProfile": ["https://fhir.siss.regione.lombardia.it/StructureDefinition/RLLocationCore"]
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLLocationCore"
+            ]
           }
         ],
         "definition": "Struttura dove doveva essere eseguita la somministrazione."
+      },
+      {
+        "id": "Immunization.protocolApplied.targetDisease",
+        "path": "Immunization.protocolApplied.targetDisease",
+        "min": 0,
+        "max": "*",
+        "definition": "Malattia della vaccinazione."
       },
       {
         "id": "Immunization.protocolApplied.doseNumber[x]",
@@ -99,33 +130,6 @@
           }
         ],
         "definition": "Numero della dose che non è stata somministrata."
-      },
-      {
-        "id": "Immunization.statusReason",
-        "path": "Immunization.statusReason",
-        "min": 0,
-        "max": "1",
-        "definition": "Ragione esonero/omissione o differimento."
-      },
-      {
-        "id": "Immunization.protocolApplied.targetDisease",
-        "path": "Immunization.protocolApplied.targetDisease",
-        "min": 0,
-        "max": "*",
-        "definition": "Malattia della vaccinazione."
-      },
-      {
-        "id": "Immunization.patient",
-        "path": "Immunization.patient",
-        "min": 1,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": ["https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"]
-          }
-        ],
-        "definition": "Soggetto che avrebbe dovuto essere vaccinato."
       }
     ]
   }

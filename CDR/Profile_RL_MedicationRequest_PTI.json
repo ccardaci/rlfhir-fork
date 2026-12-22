@@ -104,29 +104,24 @@
         ]
       },
       {
-        "id": "MedicationRequest.dosageInstruction.timing.repeat.boundsDuration",
-        "path": "MedicationRequest.dosageInstruction.timing.repeat.boundsDuration",
-        "short": "Durata trattamento"
-      },
-      {
-        "id": "MedicationRequest.dosageInstruction.timing.repeat.boundsDuration.value",
-        "path": "MedicationRequest.dosageInstruction.timing.repeat.boundsDuration.value",
+        "id": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x].value",
+        "path": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x].value",
         "short": "Durata trattamento",
         "comment": "CDA2 4.1 (@durata_trattamento@, PIVL_TS). Antitrombotici: obbligatorio per ATC B01AC24 e B01AC22. Antivirali: 6 settimane se Condizione di erogabilità = 00, max 16 settimane se = 01. Ranelato di stronzio e sedativi: 12 mesi.",
         "min": 1,
         "max": "1"
       },
       {
-        "id": "MedicationRequest.dosageInstruction.timing.repeat.boundsDuration.system",
-        "path": "MedicationRequest.dosageInstruction.timing.repeat.boundsDuration.system",
+        "id": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x].system",
+        "path": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x].system",
         "short": "Sistema delle unità di misura",
         "min": 1,
         "max": "1",
         "fixedUri": "http://unitsofmeasure.org"
       },
       {
-        "id": "MedicationRequest.dosageInstruction.timing.repeat.boundsDuration.code",
-        "path": "MedicationRequest.dosageInstruction.timing.repeat.boundsDuration.code",
+        "id": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x].code",
+        "path": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x].code",
         "short": "Unità della durata (UCUM)",
         "comment": "CDA2: @unità_durata@, espressa in UCUM (es. mesi → mo).",
         "min": 1,
@@ -229,13 +224,8 @@
         ]
       },
       {
-        "id": "MedicationRequest.dosageInstruction.doseAndRate.doseQuantity",
-        "path": "MedicationRequest.dosageInstruction.doseAndRate.doseQuantity",
-        "short": "Dosaggio"
-      },
-      {
-        "id": "MedicationRequest.dosageInstruction.doseAndRate.doseQuantity.value",
-        "path": "MedicationRequest.dosageInstruction.doseAndRate.doseQuantity.value",
+        "id": "MedicationRequest.dosageInstruction.doseAndRate.dose[x].value",
+        "path": "MedicationRequest.dosageInstruction.doseAndRate.dose[x].value",
         "short": "Valore del dosaggio",
         "comment": "CDA2 4.3 (REAL). Antitrombotici: obbligatorio per ATC B01AC24 e B01AC22. Il dosaggio cronico è il doseAndRate senza type. Obbligatorio in tutti i piani tranne Antiepilettici. Per il dosaggio di carico: CDA2 4.9 (REAL).",
         "min": 0,
@@ -253,21 +243,16 @@
         ]
       },
       {
-        "id": "MedicationRequest.dosageInstruction.doseAndRate.rateQuantity",
-        "path": "MedicationRequest.dosageInstruction.doseAndRate.rateQuantity",
-        "short": "Frequenza"
-      },
-      {
-        "id": "MedicationRequest.dosageInstruction.doseAndRate.rateQuantity.value",
-        "path": "MedicationRequest.dosageInstruction.doseAndRate.rateQuantity.value",
+        "id": "MedicationRequest.dosageInstruction.doseAndRate.rate[x].value",
+        "path": "MedicationRequest.dosageInstruction.doseAndRate.rate[x].value",
         "short": "Frequenza - valore",
         "comment": "CDA2 4.4 (@frequenza@, ST). Antitrombotici: obbligatorio per ATC B01AC24 e B01AC22. Antivirali: 5 a settimana se Condizione di erogabilità = 00, 3 a settimana se = 01. Obbligatoria per Cannabis, Antitrombotici, Antivirali, BPCO e Ranelato; non per Antiepilettici e Sedativi. Intero > 0 (ERRORE-519). Tradotta in rateQuantity (confermato): così si mantiene l'unità di misura.",
         "min": 0,
         "max": "1"
       },
       {
-        "id": "MedicationRequest.dosageInstruction.doseAndRate.rateQuantity.unit",
-        "path": "MedicationRequest.dosageInstruction.doseAndRate.rateQuantity.unit",
+        "id": "MedicationRequest.dosageInstruction.doseAndRate.rate[x].unit",
+        "path": "MedicationRequest.dosageInstruction.doseAndRate.rate[x].unit",
         "short": "Frequenza - unità",
         "comment": "CDA2: substanceAdministration/rateQuantity/@unit.",
         "min": 0,

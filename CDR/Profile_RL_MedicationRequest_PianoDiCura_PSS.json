@@ -19,11 +19,19 @@
         "path": "MedicationRequest"
       },
       {
-        "id": "MedicationRequest.dosageInstruction",
-        "path": "MedicationRequest.dosageInstruction",
-        "short": "Dati relativi alla posologia ed all'intervallo di tempo in cui è in atto la terapia (dosageInstruction.timing)",
-        "min": 0,
-        "max": "*"
+        "id": "MedicationRequest.status",
+        "path": "MedicationRequest.status",
+        "short": "Stato della richiesta",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "MedicationRequest.intent",
+        "path": "MedicationRequest.intent",
+        "short": "Scopo della richiesta",
+        "comment": "Suggerimento: proposal/ plan/ order.",
+        "min": 1,
+        "max": "1"
       },
       {
         "id": "MedicationRequest.medication[x]",
@@ -56,19 +64,11 @@
         ]
       },
       {
-        "id": "MedicationRequest.status",
-        "path": "MedicationRequest.status",
-        "short": "Stato della richiesta",
-        "min": 1,
-        "max": "1"
-      },
-      {
-        "id": "MedicationRequest.intent",
-        "path": "MedicationRequest.intent",
-        "short": "Scopo della richiesta",
-        "comment": "Suggerimento: proposal/ plan/ order.",
-        "min": 1,
-        "max": "1"
+        "id": "MedicationRequest.dosageInstruction",
+        "path": "MedicationRequest.dosageInstruction",
+        "short": "Dati relativi alla posologia ed all'intervallo di tempo in cui è in atto la terapia (dosageInstruction.timing)",
+        "min": 0,
+        "max": "*"
       }
     ]
   }

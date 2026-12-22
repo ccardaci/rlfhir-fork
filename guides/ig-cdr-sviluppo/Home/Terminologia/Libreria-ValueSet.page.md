@@ -168,7 +168,7 @@
       <td>
         {{link:https://fhir.siss.regione.lombardia.it/ValueSet/RLTipoPrestazioniCorrelate}}
       </td>
-      <td>Tipo di prestazioni correlate alla patologia del Piano Assistenziale Individuale (1 = Ambulatoriali, 2 = Farmaceutiche, 3 = Regimi Privati, 4 = Ausili o Presidi Medici, 99 = Altro)</td>
+      <td>Tipo di prestazioni correlate alla patologia del Piano Assistenziale Individuale </td>
       <td>urn:oid:2.16.840.1.113883.2.9.2.30.3.1.3.13.6.60</td>
     </tr>
     <tr>
@@ -210,7 +210,7 @@
       <td>
         {{link:https://fhir.siss.regione.lombardia.it/ValueSet/RLOsservazioniPresaInCarico}}
       </td>
-      <td>Codici delle osservazioni della presa in carico del Piano Assistenziale Individuale (1 = Caratterizzazioni Cliniche)</td>
+      <td>Codici delle osservazioni della presa in carico del Piano Assistenziale Individuale</td>
       <td>urn:oid:2.16.840.1.113883.2.9.2.30.3.1.3.13.6.7</td>
     </tr>
     <tr>
@@ -369,7 +369,7 @@
     </tr>
     <tr>
       <td>
-        {{link:http://hl7.it/fhir/itcore/ValueSet/vs-aifa-ge}}
+        {{link:https://fhir.siss.regione.lombardia.it/ValueSet/RLAifaGE}}
       </td>
       <td>Gruppi di equivalenza dei farmaci (AIFA)</td>
       <td>urn:oid:2.16.840.1.113883.2.9.6.1.51</td>
@@ -462,7 +462,7 @@
       <td>
         {{link:https://fhir.siss.regione.lombardia.it/ValueSet/RLFlagPrescrizione}}
       </td>
-      <td>Flag prescrizione del piano terapeutico (prima prescrizione, prosecuzione della cura)</td>
+      <td>Flag prescrizione del piano terapeutico</td>
       <td>urn:oid:2.16.840.1.113883.2.9.2.30.3.1.3.15.6.3</td>
     </tr>
     <tr>
@@ -553,7 +553,7 @@
       <td>
         {{link:https://fhir.siss.regione.lombardia.it/ValueSet/RLOsservazioniAnamnestiche}}
       </td>
-      <td>Codici delle osservazioni della sezione Dati Anamnestici e Obiettivi (Peso, Durata malattia)</td>
+      <td>Codici delle osservazioni della sezione Dati Anamnestici e Obiettivi</td>
       <td>urn:oid:2.16.840.1.113883.2.9.2.30.3.1.3.15.6.8</td>
     </tr>
     <tr>
@@ -574,7 +574,7 @@
       <td>
         {{link:https://fhir.siss.regione.lombardia.it/ValueSet/RLAttributiPianoTerapeutico}}
       </td>
-      <td>Codici degli attributi del piano terapeutico (data scadenza, flag prescrizione, flag modifica prescrizione, motivo prosecuzione)</td>
+      <td>Codici degli attributi del piano terapeutico</td>
       <td>urn:oid:2.16.840.1.113883.2.9.2.30.3.1.3.15.6.11</td>
     </tr>
     <tr>
@@ -589,6 +589,13 @@
         {{link:https://fhir.siss.regione.lombardia.it/ValueSet/RLPreparatiAllestiti}}
       </td>
       <td>Codici dei preparati allestiti</td>
+      <td>urn:oid:2.16.840.1.113883.2.9.2.30.3.1.3.9.6.100.10</td>
+    </tr>
+    <tr>
+      <td>
+        {{link:https://fhir.siss.regione.lombardia.it/ValueSet/ProcedureTrapianti_PSSIT}}
+      </td>
+      <td>Codici dei trapianti</td>
       <td>urn:oid:2.16.840.1.113883.2.9.2.30.3.1.3.9.6.100.10</td>
     </tr>
   </tbody>

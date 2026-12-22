@@ -19,16 +19,17 @@
         "path": "Procedure"
       },
       {
-        "id": "Procedure.code",
-        "path": "Procedure.code",
-        "short": "Codice identificativo della procedura",
-        "min": 0,
+        "id": "Procedure.status",
+        "path": "Procedure.status",
+        "short": "Stato della procedura",
+        "comment": "Valore previsto: preparation | in-progress | not-done | on-hold | stopped | completed | entered-in-error | unknown.",
+        "min": 1,
         "max": "1"
       },
       {
-        "id": "Procedure.code.coding.code",
-        "path": "Procedure.code.coding.code",
-        "short": "Valore del codice",
+        "id": "Procedure.code",
+        "path": "Procedure.code",
+        "short": "Codice identificativo della procedura",
         "min": 0,
         "max": "1"
       },
@@ -49,6 +50,13 @@
         "max": "1"
       },
       {
+        "id": "Procedure.code.coding.code",
+        "path": "Procedure.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Procedure.code.coding.display",
         "path": "Procedure.code.coding.display",
         "short": "Descrizione leggibile del codice",
@@ -56,38 +64,19 @@
         "max": "1"
       },
       {
-        "id": "Procedure.status",
-        "path": "Procedure.status",
-        "short": "Stato della procedura",
-        "comment": "Valore previsto: preparation | in-progress | not-done | on-hold | stopped | completed | entered-in-error | unknown.",
+        "id": "Procedure.subject",
+        "path": "Procedure.subject",
+        "short": "Soggetto sul quale si effettua la procedura",
         "min": 1,
-        "max": "1"
-      },
-      {
-        "id": "Procedure.performed[x]",
-        "path": "Procedure.performed[x]",
-        "short": "Quando la procedure è stata eseguita",
-        "min": 0,
         "max": "1",
         "type": [
           {
-            "code": "Period"
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
           }
         ]
-      },
-      {
-        "id": "Procedure.performedPeriod.start",
-        "path": "Procedure.performedPeriod.start",
-        "short": "Data e ora di inizio della procedura",
-        "min": 0,
-        "max": "1"
-      },
-      {
-        "id": "Procedure.performedPeriod.end",
-        "path": "Procedure.performedPeriod.end",
-        "short": "Data e ora di fine della procedura",
-        "min": 0,
-        "max": "1"
       },
       {
         "id": "Procedure.encounter",
@@ -105,19 +94,30 @@
         ]
       },
       {
-        "id": "Procedure.subject",
-        "path": "Procedure.subject",
-        "short": "Soggetto sul quale si effettua la procedura",
-        "min": 1,
+        "id": "Procedure.performed[x]",
+        "path": "Procedure.performed[x]",
+        "short": "Quando la procedure è stata eseguita",
+        "min": 0,
         "max": "1",
         "type": [
           {
-            "code": "Reference",
-            "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
-            ]
+            "code": "Period"
           }
         ]
+      },
+      {
+        "id": "Procedure.performed[x].start",
+        "path": "Procedure.performed[x].start",
+        "short": "Data e ora di inizio della procedura",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.performed[x].end",
+        "path": "Procedure.performed[x].end",
+        "short": "Data e ora di fine della procedura",
+        "min": 0,
+        "max": "1"
       }
     ]
   }

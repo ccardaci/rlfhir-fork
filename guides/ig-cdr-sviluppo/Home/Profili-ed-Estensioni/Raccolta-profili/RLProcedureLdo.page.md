@@ -59,4 +59,9 @@ Procedure Eseguite durante il Ricovero: {{link:Procedure/Example-Procedure-LDO}}
 <!-- ===================================================FINE SEZIONE=================================================== -->
 
 ## ValueSet
-Nessun ValueSet specifico è associato a questo profilo.
+
+Nella seguente tabella sono elencati i value set e i sistemi di codifica relativi al profilo RLProcedureLdo:
+
+| Nome | Descrizione | Riferimento al dettaglio della codifica |
+|---|---|---|
+| code | Codice Trapianti | La codifica è definita dal valueset https://fhir.siss.regione.lombardia.it/ValueSet/ProcedureTrapianti_PSSIT|

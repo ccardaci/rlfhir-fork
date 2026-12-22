@@ -19,19 +19,43 @@
         "definition": "Rappresenta l'uso (impianto) di un dispositivo medico da parte di un paziente, nell'ambito della Tessera Portatore Impianto."
       },
       {
-        "id": "DeviceUseStatement.device",
-        "path": "DeviceUseStatement.device",
+        "id": "DeviceUseStatement.extension:struttura",
+        "path": "DeviceUseStatement.extension",
+        "sliceName": "struttura",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceUseStatementStrutturaImpianto"
+            ]
+          }
+        ],
+        "definition": "Rappresenta la struttura sanitaria che ha effettuato l'impianto."
+      },
+      {
+        "id": "DeviceUseStatement.status",
+        "path": "DeviceUseStatement.status",
+        "min": 1,
+        "max": "1",
+        "definition": "Stato dell'uso del dispositivo.",
+        "comment": "Suggerimento (non fixed): 'active' per i dispositivi impiantati in uso, 'completed' per quelli non in uso."
+      },
+      {
+        "id": "DeviceUseStatement.subject",
+        "path": "DeviceUseStatement.subject",
         "min": 1,
         "max": "1",
         "type": [
           {
             "code": "Reference",
             "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceImpianto"
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
             ]
           }
         ],
-        "definition": "Riferimento alla risorsa Device che identifica il dispositivo utilizzato."
+        "definition": "Riferimento al soggetto che usa il dispositivo."
       },
       {
         "id": "DeviceUseStatement.timing[x]",
@@ -58,20 +82,19 @@
         "max": "1"
       },
       {
-        "id": "DeviceUseStatement.extension:struttura",
-        "path": "DeviceUseStatement.extension",
-        "sliceName": "struttura",
-        "min": 0,
+        "id": "DeviceUseStatement.device",
+        "path": "DeviceUseStatement.device",
+        "min": 1,
         "max": "1",
         "type": [
           {
-            "code": "Extension",
-            "profile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceUseStatementStrutturaImpianto"
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLDeviceImpianto"
             ]
           }
         ],
-        "definition": "Rappresenta la struttura sanitaria che ha effettuato l'impianto."
+        "definition": "Riferimento alla risorsa Device che identifica il dispositivo utilizzato."
       },
       {
         "id": "DeviceUseStatement.bodySite",
@@ -79,29 +102,6 @@
         "min": 0,
         "max": "1",
         "definition": "Sede anatomica in cui il dispositivo è applicato/utilizzato."
-      },
-      {
-        "id": "DeviceUseStatement.status",
-        "path": "DeviceUseStatement.status",
-        "min": 1,
-        "max": "1",
-        "definition": "Stato dell'uso del dispositivo.",
-        "comment": "Suggerimento (non fixed): 'active' per i dispositivi impiantati in uso, 'completed' per quelli non in uso."
-      },
-      {
-        "id": "DeviceUseStatement.subject",
-        "path": "DeviceUseStatement.subject",
-        "min": 1,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
-            ]
-          }
-        ],
-        "definition": "Riferimento al soggetto che usa il dispositivo."
       }
     ]
   }

@@ -19,18 +19,18 @@
         "path": "Observation"
       },
       {
+        "id": "Observation.status",
+        "path": "Observation.status",
+        "short": "Indica lo stato dell’osservazione",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final"
+      },
+      {
         "id": "Observation.code",
         "path": "Observation.code",
         "short": "Codice identificativo",
         "min": 1,
-        "max": "1"
-      },
-      {
-        "id": "Observation.code.coding.code",
-        "path": "Observation.code.coding.code",
-        "short": "Valore del codice",
-        "comment": "Suggerimento: si consiglia di consultare il seguente valueset per la valorizzazione del code della risorsa observation(https://develop.art-decor.org/ad/#/hl7itig-/terminology/valueset/2.16.840.1.113883.3.1937.777.63.11.44/2024-02-13T13:34:53) Possono essere utilizzate inoltre codifiche opzionali.",
-        "min": 0,
         "max": "1"
       },
       {
@@ -48,6 +48,14 @@
         "max": "1"
       },
       {
+        "id": "Observation.code.coding.code",
+        "path": "Observation.code.coding.code",
+        "short": "Valore del codice",
+        "comment": "Suggerimento: si consiglia di consultare il seguente valueset per la valorizzazione del code della risorsa observation(https://develop.art-decor.org/ad/#/hl7itig-/terminology/valueset/2.16.840.1.113883.3.1937.777.63.11.44/2024-02-13T13:34:53) Possono essere utilizzate inoltre codifiche opzionali.",
+        "min": 0,
+        "max": "1"
+      },
+      {
         "id": "Observation.code.coding.display",
         "path": "Observation.code.coding.display",
         "short": "Descrizione leggibile del codice",
@@ -55,12 +63,19 @@
         "max": "1"
       },
       {
-        "id": "Observation.status",
-        "path": "Observation.status",
-        "short": "Indica lo stato dell’osservazione",
-        "min": 1,
+        "id": "Observation.subject",
+        "path": "Observation.subject",
+        "short": "Soggetto a cui si riferisce l’osservazione",
+        "min": 0,
         "max": "1",
-        "fixedCode": "final"
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ]
       },
       {
         "id": "Observation.effective[x]",
@@ -81,21 +96,6 @@
         "comment": "Il data type di observation.value deve essere selezionato in base all’observation.code Esempio: se code=11640-0 relativo a \"Totale nascite\" si può ipotizzare l'utilizzo di un value di tipo integer o string.",
         "min": 0,
         "max": "1"
-      },
-      {
-        "id": "Observation.subject",
-        "path": "Observation.subject",
-        "short": "Soggetto a cui si riferisce l’osservazione",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
-            ]
-          }
-        ]
       }
     ]
   }

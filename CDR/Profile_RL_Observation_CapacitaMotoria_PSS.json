@@ -19,19 +19,20 @@
         "path": "Observation"
       },
       {
+        "id": "Observation.status",
+        "path": "Observation.status",
+        "short": "Indica lo stato dell’osservazione",
+        "comment": "Riferimento: https://develop.art-decor.org/ad/",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final"
+      },
+      {
         "id": "Observation.code",
         "path": "Observation.code",
         "short": "Codice identificativo",
         "min": 1,
         "max": "1"
-      },
-      {
-        "id": "Observation.code.coding.code",
-        "path": "Observation.code.coding.code",
-        "short": "Valore del codice",
-        "min": 0,
-        "max": "1",
-        "fixedCode": "75246-9"
       },
       {
         "id": "Observation.code.coding.system",
@@ -49,6 +50,14 @@
         "max": "1"
       },
       {
+        "id": "Observation.code.coding.code",
+        "path": "Observation.code.coding.code",
+        "short": "Valore del codice",
+        "min": 0,
+        "max": "1",
+        "fixedCode": "75246-9"
+      },
+      {
         "id": "Observation.code.coding.display",
         "path": "Observation.code.coding.display",
         "short": "Descrizione leggibile del codice",
@@ -56,13 +65,19 @@
         "max": "1"
       },
       {
-        "id": "Observation.status",
-        "path": "Observation.status",
-        "short": "Indica lo stato dell’osservazione",
-        "comment": "Riferimento: https://develop.art-decor.org/ad/",
-        "min": 1,
+        "id": "Observation.subject",
+        "path": "Observation.subject",
+        "short": "Soggetto a cui si riferisce l’osservazione",
+        "min": 0,
         "max": "1",
-        "fixedCode": "final"
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ]
       },
       {
         "id": "Observation.effective[x]",
@@ -77,15 +92,15 @@
         ]
       },
       {
-        "id": "Observation.effectivePeriod.start",
-        "path": "Observation.effectivePeriod.start",
+        "id": "Observation.effective[x].start",
+        "path": "Observation.effective[x].start",
         "short": "Data di inizio rilevazione dell’informazione",
         "min": 0,
         "max": "1"
       },
       {
-        "id": "Observation.effectivePeriod.end",
-        "path": "Observation.effectivePeriod.end",
+        "id": "Observation.effective[x].end",
+        "path": "Observation.effective[x].end",
         "short": "Data di fine rilevazione dell’informazione",
         "min": 0,
         "max": "1"
@@ -104,50 +119,35 @@
         ]
       },
       {
-        "id": "Observation.valueCodeableConcept.coding.code",
-        "path": "Observation.valueCodeableConcept.coding.code",
-        "short": "Valore del codice",
-        "comment": "Valore previsto: LA21285-4 | LA21286-5 | LA6743-4 | LA4270-0.",
-        "min": 0,
-        "max": "1"
-      },
-      {
-        "id": "Observation.valueCodeableConcept.coding.system",
-        "path": "Observation.valueCodeableConcept.coding.system",
+        "id": "Observation.value[x].coding.system",
+        "path": "Observation.value[x].coding.system",
         "short": "Sistema di codifica",
         "min": 0,
         "max": "1",
         "fixedUri": "urn:oid:2.16.840.1.113883.2.9.77.22.11.15"
       },
       {
-        "id": "Observation.valueCodeableConcept.coding.version",
-        "path": "Observation.valueCodeableConcept.coding.version",
+        "id": "Observation.value[x].coding.version",
+        "path": "Observation.value[x].coding.version",
         "short": "Versione del sistema di codifica",
         "min": 0,
         "max": "1"
       },
       {
-        "id": "Observation.valueCodeableConcept.coding.display",
-        "path": "Observation.valueCodeableConcept.coding.display",
-        "short": "Descrizione leggibile del codice",
-        "comment": "Valore previsto: Autonomo | Assistito | Su sedia a rotelle | Allettato.",
+        "id": "Observation.value[x].coding.code",
+        "path": "Observation.value[x].coding.code",
+        "short": "Valore del codice",
+        "comment": "Valore previsto: LA21285-4 | LA21286-5 | LA6743-4 | LA4270-0.",
         "min": 0,
         "max": "1"
       },
       {
-        "id": "Observation.subject",
-        "path": "Observation.subject",
-        "short": "Soggetto a cui si riferisce l’osservazione",
+        "id": "Observation.value[x].coding.display",
+        "path": "Observation.value[x].coding.display",
+        "short": "Descrizione leggibile del codice",
+        "comment": "Valore previsto: Autonomo | Assistito | Su sedia a rotelle | Allettato.",
         "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "Reference",
-            "targetProfile": [
-              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
-            ]
-          }
-        ]
+        "max": "1"
       }
     ]
   }
